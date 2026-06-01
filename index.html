@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ko Zeus — Full-Stack Developer · NexaMint Founder</title>
-<meta name="description" content="CS student building real SaaS products for Myanmar businesses. NexaMint POS, Cake4U ordering, AstroMint Tarot, Myanmar Fashion Mall, and more."/>
+<meta name="description" content="CS student building real SaaS products for Myanmar businesses. NexaMint POS, NexaWrite AI content studio, Cake4U ordering, AstroMint Tarot, Myanmar Fashion Mall, and more."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -188,6 +188,21 @@ h3.project-title{font-family:'Syne',sans-serif;font-size:clamp(1.75rem,3.2vw,2.3
 .browser-dot{width:9px;height:9px;border-radius:50%;}.browser-dot:nth-child(1){background:#ff5f57}.browser-dot:nth-child(2){background:#febc2e}.browser-dot:nth-child(3){background:#28c840}
 .browser-url{margin-left:7px;flex:1;min-width:0;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(0,0,0,.22);padding:.22rem .7rem;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .browser-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;filter:saturate(1.04) contrast(1.03);}
+.nexawrite-preview{position:relative;display:grid;grid-template-columns:.86fr 1.14fr;gap:14px;aspect-ratio:16/10;padding:18px;background:radial-gradient(circle at 18% 8%,rgba(34,211,238,.16),transparent 32%),linear-gradient(135deg,#f7fbf8,#e8f5f1);color:#10201e;overflow:hidden;}
+.nexawrite-panel{border:1px solid rgba(16,32,30,.11);border-radius:12px;background:rgba(255,255,255,.82);box-shadow:0 18px 45px rgba(16,32,30,.12);padding:14px;}
+.nexawrite-chip{display:inline-flex;margin-bottom:10px;border-radius:999px;background:rgba(20,150,139,.12);color:#148f87;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:.54rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.nexawrite-title{font-family:'Syne',sans-serif;font-size:1.05rem;line-height:1.03;font-weight:800;letter-spacing:-.03em;margin-bottom:10px;}
+.nexawrite-input{height:76px;border:1px solid rgba(16,32,30,.12);border-radius:10px;background:#fff;padding:10px;font-size:.62rem;color:#53615e;line-height:1.45;}
+.nexawrite-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;}
+.nexawrite-options span{display:block;border:1px solid rgba(20,150,139,.16);border-radius:8px;background:#f8fffc;padding:8px;font-size:.52rem;font-weight:700;color:#21312f;}
+.nexawrite-output{position:relative;border:1px solid rgba(16,32,30,.11);border-radius:12px;background:#fff;box-shadow:0 18px 45px rgba(16,32,30,.12);padding:16px;overflow:hidden;}
+.nexawrite-output::after{content:'';position:absolute;right:-28px;bottom:-28px;width:92px;height:92px;border-radius:50%;background:rgba(20,150,139,.1);}
+.nexawrite-meta{display:flex;gap:6px;margin-bottom:12px;}
+.nexawrite-meta span{border-radius:999px;background:#eef7f4;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:.5rem;font-weight:700;color:#148f87;text-transform:uppercase;}
+.nexawrite-lines{display:grid;gap:8px;}
+.nexawrite-lines i{display:block;height:9px;border-radius:999px;background:linear-gradient(90deg,#0f201e,#6d7d79);}
+.nexawrite-lines i:nth-child(1){width:80%;height:14px;background:#0f201e;}
+.nexawrite-lines i:nth-child(2){width:92%}.nexawrite-lines i:nth-child(3){width:74%}.nexawrite-lines i:nth-child(4){width:88%}.nexawrite-lines i:nth-child(5){width:58%}
 .shot-caption{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.75rem .85rem;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(7,7,10,.72);backdrop-filter:blur(14px);}
 .shot-caption strong{font-size:.74rem;color:var(--text);}.shot-caption span{font-size:.62rem;color:var(--text3);}
 .float-pill{position:absolute;right:1.2rem;top:1.15rem;z-index:3;display:flex;align-items:center;gap:6px;padding:.42rem .7rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(7,7,10,.68);backdrop-filter:blur(12px);font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--amber);}
@@ -437,6 +452,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
         <div class="ticker-track">
           <div class="ticker-inner" id="ticker">
             <span class="ticker-item">NexaMint POS <span class="tv">RUNNING</span></span>
+            <span class="ticker-item">NexaWrite <span class="tv">PUBLIC BETA</span></span>
             <span class="ticker-item">Cake4U <span class="tv">LIVE</span></span>
             <span class="ticker-item">Daily DB Backups → <span class="tv">B2 Cloud</span></span>
             <span class="ticker-item">Tenants: <span class="tv">Active</span></span>
@@ -444,6 +460,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
             <span class="ticker-item">Vercel Frontend <span class="tv">DEPLOYED</span></span>
             <span class="ticker-item">5 GitHub Actions <span class="tv">ALL GREEN</span></span>
             <span class="ticker-item">NexaMint POS <span class="tv">RUNNING</span></span>
+            <span class="ticker-item">NexaWrite <span class="tv">PUBLIC BETA</span></span>
             <span class="ticker-item">Cake4U <span class="tv">LIVE</span></span>
             <span class="ticker-item">Daily DB Backups → <span class="tv">B2 Cloud</span></span>
             <span class="ticker-item">Tenants: <span class="tv">Active</span></span>
@@ -489,11 +506,11 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
       <div>
         <p class="stag rv">Featured Work</p>
         <h2 class="sh rv">Built for modern businesses.</h2>
-        <p class="sd rv">Three flagship products, real live links, and polished interfaces that show clients you can ship more than a basic website.</p>
+        <p class="sd rv">Four flagship products, real live links, and polished interfaces that show clients you can ship more than a basic website.</p>
       </div>
       <div class="work-proof rv" aria-label="Project highlights">
-        <div class="work-proof-item"><div class="work-proof-n">3</div><div class="work-proof-l">Live flagship apps</div></div>
-        <div class="work-proof-item"><div class="work-proof-n">25+</div><div class="work-proof-l">Product features</div></div>
+        <div class="work-proof-item"><div class="work-proof-n">4</div><div class="work-proof-l">Live flagship apps</div></div>
+        <div class="work-proof-item"><div class="work-proof-n">35+</div><div class="work-proof-l">Product features</div></div>
         <div class="work-proof-item"><div class="work-proof-n">MM</div><div class="work-proof-l">Myanmar-first UX</div></div>
       </div>
     </div>
@@ -616,10 +633,60 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
         </div>
       </article>
 
+      <article class="project-showcase alt rvs">
+        <div class="project-showcase-inner">
+          <div class="project-copy">
+            <p class="project-eyebrow">#004 · AI Writing Platform</p>
+            <div class="project-title-row">
+              <h3 class="project-title">NexaWrite</h3>
+              <span class="project-live">Public Beta</span>
+            </div>
+            <p class="project-desc">A Myanmar-first AI content creation studio for creators, students, shops, and daily users. It combines Burmese-English writing, platform templates, fresh-facts research, brand voice profiles, real credits, admin controls, and manual Myanmar payment workflows into one polished SaaS product.</p>
+            <div class="project-metrics">
+              <div class="metric"><strong>AI</strong><span>Gemini-powered content engine</span></div>
+              <div class="metric"><strong>RAG</strong><span>Fresh facts and local context</span></div>
+              <div class="metric"><strong>MMK</strong><span>KBZPay, WavePay, MMQR flow</span></div>
+            </div>
+            <div class="project-tags">
+              <span class="tp">Next.js 16</span><span class="tp">TypeScript</span><span class="tp">Supabase</span><span class="tp">Gemini API</span><span class="tp">Vercel</span><span class="tp">Burmese UX</span><span class="tp">Admin Dashboard</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://write.nexamint.tech" target="_blank" rel="noopener" class="ld">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Open NexaWrite
+              </a>
+              <a href="https://write.nexamint.tech/pricing" target="_blank" rel="noopener" class="ls">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                View Pricing Flow
+              </a>
+            </div>
+          </div>
+          <div class="project-preview">
+            <span class="float-pill">AI content studio</span>
+            <div class="browser-shot">
+              <div class="browser-top"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">https://write.nexamint.tech</span></div>
+              <div class="nexawrite-preview" role="img" aria-label="Stylized preview of the NexaWrite Myanmar AI content studio">
+                <div class="nexawrite-panel">
+                  <span class="nexawrite-chip">Create</span>
+                  <div class="nexawrite-title">What are we writing today?</div>
+                  <div class="nexawrite-input">TikTok script, Facebook post, caption, ad, essay...</div>
+                  <div class="nexawrite-options"><span>TikTok Script</span><span>Facebook Post</span><span>Gen Z Trendy</span><span>Burmese + English</span></div>
+                </div>
+                <div class="nexawrite-output">
+                  <div class="nexawrite-meta"><span>Gemini</span><span>Fresh facts</span><span>Brand voice</span></div>
+                  <div class="nexawrite-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="shot-caption"><strong>Myanmar AI writing SaaS</strong><span>Creator tools · Real credits · Admin control</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
       <div class="work-note">
         <article class="side-project-card rv">
           <div class="side-visual"></div>
-          <div class="side-num">04 · Commerce System</div>
+          <div class="side-num">05 · Commerce System</div>
           <h3 class="side-name">Myanmar Fashion Mall</h3>
           <p class="side-desc">Digital storefront concept with catalog browsing, order tracking, payment proof upload, and Telegram notifications for a Myanmar fashion brand.</p>
           <div class="side-tags"><span class="stp">React</span><span class="stp">Node.js</span><span class="stp">PostgreSQL</span><span class="stp">Telegram Bot</span></div>
@@ -627,7 +694,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
         </article>
         <article class="side-project-card rv">
           <div class="side-visual tarot-mini"></div>
-          <div class="side-num">05 · Personal Brand</div>
+          <div class="side-num">06 · Personal Brand</div>
           <h3 class="side-name">Portfolio & Agency Site</h3>
           <p class="side-desc">The page you are viewing: responsive portfolio, animated canvas background, product-focused copywriting, and conversion-ready service sections.</p>
           <div class="side-tags"><span class="stp">HTML/CSS/JS</span><span class="stp">Canvas API</span><span class="stp">Animations</span></div>
@@ -635,7 +702,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
         </article>
         <article class="side-project-card rv">
           <div class="side-visual"></div>
-          <div class="side-num">06 · Next Build</div>
+          <div class="side-num">07 · Next Build</div>
           <h3 class="side-name">Available for Client Work</h3>
           <p class="side-desc">Open to building practical systems for restaurants, shops, tuition centers, salons, and service businesses that need more than a simple landing page.</p>
           <div class="side-tags"><span class="stp">SaaS</span><span class="stp">E-commerce</span><span class="stp">Booking</span><span class="stp">POS</span></div>
@@ -835,6 +902,10 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
         <a href="https://app.nexamint.tech/demo-dashboard" target="_blank" class="ctao">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           See NexaMint POS Live Demo
+        </a>
+        <a href="https://write.nexamint.tech" target="_blank" class="ctao">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Open NexaWrite AI Studio
         </a>
         <a href="https://cake4u.nexamint.tech" target="_blank" class="ctao">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
