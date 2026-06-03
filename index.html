@@ -91,6 +91,21 @@ h1.ht .acc{color:var(--amber);}
   box-shadow:0 12px 28px rgba(0,0,0,.32);opacity:0;transform:translateX(-50%) translateY(8px) scale(.92);
 }
 .minty-bubble.show{animation:mintyBubblePop 1.45s ease both;}
+.minty-parachute{
+  position:absolute;left:50%;top:-22px;width:88px;height:40px;
+  transform:translateX(-50%) translateY(10px) scale(.8);opacity:0;transform-origin:center bottom;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));pointer-events:none;
+}
+.minty-parachute::before{
+  content:'';position:absolute;left:5px;right:5px;top:0;height:30px;
+  border-radius:44px 44px 10px 10px;background:linear-gradient(135deg,var(--amber-lt),var(--amber) 54%,var(--teal) 55%);
+  border:3px solid rgba(237,234,224,.8);box-shadow:inset 0 -8px 0 rgba(7,7,10,.12);
+}
+.minty-parachute::after{
+  content:'';position:absolute;left:18px;right:18px;bottom:0;height:28px;
+  border-left:2px solid rgba(237,234,224,.65);border-right:2px solid rgba(237,234,224,.65);
+}
+.minty-parachute span{position:absolute;left:50%;bottom:4px;width:2px;height:26px;background:rgba(237,234,224,.65);transform:translateX(-50%);}
 .minty-body{position:absolute;left:0;top:0;width:96px;height:96px;transform-origin:center bottom;filter:drop-shadow(0 18px 24px rgba(0,0,0,.32));}
 .minty-facing{width:100%;height:100%;transform:scaleX(var(--face));transform-origin:center;}
 .minty-sprite{
@@ -105,12 +120,19 @@ h1.ht .acc{color:var(--amber);}
 .minty-actor[data-state="talking"] .minty-sprite{background-position-y:-480px;animation-duration:.5s}
 .minty-actor[data-state="snacking"] .minty-sprite{background-position-y:-576px;animation-duration:.58s}
 .minty-actor[data-state="drinking"] .minty-sprite{background-position-y:-672px;animation-duration:.72s}
+.minty-actor[data-state="diving"] .minty-sprite{background-position-y:-384px;animation-duration:.7s}
+.minty-actor[data-state="landing"] .minty-sprite{background-position-y:-192px;animation-duration:.48s;animation-iteration-count:1}
+.minty-actor[data-state="returning"] .minty-sprite{background-position-y:-288px;animation-duration:.64s}
 .minty-actor[data-state="bonking"] .minty-body{animation:mintyBonkLean .58s cubic-bezier(.16,1,.3,1) both}
 .minty-actor[data-state="jumping"] .minty-body{animation:mintyJumpBody .72s cubic-bezier(.16,1,.3,1) both}
 .minty-actor[data-state="dropping"] .minty-body{animation:mintyDropBody 2.35s cubic-bezier(.16,1,.3,1) both}
 .minty-actor[data-state="talking"] .minty-body{animation:mintyTalkBody .9s ease infinite}
 .minty-actor[data-state="snacking"] .minty-body{animation:mintyMunchBody .72s ease infinite}
 .minty-actor[data-state="drinking"] .minty-body{animation:mintySipBody 1.05s ease infinite}
+.minty-actor[data-state="diving"] .minty-body{animation:mintyDiveBody .95s ease-in-out infinite}
+.minty-actor[data-state="landing"] .minty-body{animation:mintyLandingBody .62s cubic-bezier(.16,1,.3,1) both}
+.minty-actor[data-state="returning"] .minty-body{animation:mintyReturnBody .82s ease-in-out infinite}
+.minty-actor[data-state="diving"] .minty-parachute{opacity:1;animation:mintyParachuteSway 1.1s ease-in-out infinite;transform:translateX(-50%) translateY(0) scale(1)}
 .minty-shadow{position:absolute;left:22px;bottom:3px;width:52px;height:11px;border-radius:50%;background:rgba(0,0,0,.34);filter:blur(5px);transform-origin:center;animation:mintyShadowWobble 1.1s ease-in-out infinite;}
 .minty-impact{
   --impact-x:0px;--impact-y:0px;position:absolute;left:0;top:0;width:74px;height:74px;
@@ -131,6 +153,10 @@ h1.ht .acc{color:var(--amber);}
 @keyframes mintyTalkBody{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-3px) rotate(-2deg)}70%{transform:translateY(1px) rotate(2deg)}}
 @keyframes mintyMunchBody{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(1px) rotate(-2deg) scale(1.02,.98)}65%{transform:translateY(-1px) rotate(2deg)}}
 @keyframes mintySipBody{0%,100%{transform:translateY(0) rotate(0)}42%{transform:translateY(-2px) rotate(2deg)}72%{transform:translateY(1px) rotate(-1deg)}}
+@keyframes mintyDiveBody{0%,100%{transform:translateY(0) rotate(-4deg)}45%{transform:translateY(5px) rotate(5deg)}75%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes mintyLandingBody{0%{transform:translateY(-8px) scale(.96,1.05)}44%{transform:translateY(8px) rotate(-6deg) scale(1.1,.88)}72%{transform:translateY(-4px) rotate(3deg) scale(.98,1.05)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes mintyReturnBody{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes mintyParachuteSway{0%,100%{transform:translateX(-50%) translateY(0) rotate(-5deg) scale(1)}50%{transform:translateX(-50%) translateY(3px) rotate(5deg) scale(1.03)}}
 @keyframes mintyBubblePop{0%{opacity:0;transform:translateX(-50%) translateY(8px) scale(.88)}12%,78%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.96)}}
 @keyframes mintyImpactBurst{0%{opacity:0;transform:translate3d(calc(var(--impact-x) - 37px),calc(var(--impact-y) - 37px),0) rotate(-8deg) scale(.35)}18%{opacity:1;transform:translate3d(calc(var(--impact-x) - 37px),calc(var(--impact-y) - 37px),0) rotate(-8deg) scale(1.04)}68%{opacity:.9;transform:translate3d(calc(var(--impact-x) - 37px),calc(var(--impact-y) - 37px),0) rotate(-8deg) scale(.9)}100%{opacity:0;transform:translate3d(calc(var(--impact-x) - 37px),calc(var(--impact-y) - 37px),0) rotate(-8deg) scale(.68)}}
 @keyframes mintyButtonHit{0%,100%{transform:translateY(-2px) rotate(0) scale(1)}20%{transform:translateY(2px) rotate(-1.4deg) scale(.985)}36%{transform:translateY(-4px) rotate(1.2deg) scale(1.02)}54%{transform:translateY(0) rotate(-.8deg) scale(1)}}
@@ -422,7 +448,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
   .minty-bubble{bottom:74px;font-size:.58rem;}
 }
 @media(prefers-reduced-motion:reduce){
-  .minty-sprite,.minty-body,.minty-shadow,.minty-bubble,.minty-impact,.bp.minty-hit{animation:none!important;}
+  .minty-sprite,.minty-body,.minty-shadow,.minty-bubble,.minty-impact,.minty-parachute,.bp.minty-hit{animation:none!important;}
 }
 </style>
 </head>
@@ -463,6 +489,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.
       </div>
       <div class="minty-actor" id="mintyActor" data-state="idle">
         <div class="minty-bubble" id="mintyBubble"></div>
+        <div class="minty-parachute"><span></span></div>
         <div class="minty-body">
           <div class="minty-facing" id="mintyFacing">
             <div class="minty-sprite"></div>
@@ -1180,56 +1207,67 @@ if(ht){
   const bubble = document.getElementById('mintyBubble');
   const impact = document.getElementById('mintyImpact');
   const mainCta = document.getElementById('mintyMainCta');
-  if(!stage||!actor||!facing||!bubble||!impact||!mainCta) return;
+  const profileCard = document.querySelector('.photo-card');
+  if(!stage||!actor||!facing||!bubble||!impact||!mainCta||!profileCard) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
   const actorSize = 96;
-  const holdDelay = 550;
-  const bonkCooldown = 1650;
-  const speed = 360;
-  const lines = ['bonk!','need a site?','ship it','hehe','I got you'];
-  const sillyLines = ['boing','checking pixels','tiny helper','hehe','ship it'];
-  const snackLines = ['snack break','nom nom','tiny cookie','fueling up'];
-  const drinkLines = ['sip sip','hydrating','tea time','tiny juice'];
+  const patrolSpeed = 76;
+  const diveLines = ['sky mode','whee','dropping in','tiny dive'];
+  const landingLines = ['landed!','ship it','button drop','hehe'];
+  const topLines = ['on watch','tiny patrol','I got you','checking pixels'];
 
   const minty = {
-    state:'idle',
-    x:96,
-    y:300,
+    state:'walking',
+    mode:'patrol',
+    x:0,
+    y:0,
     face:1,
-    target:null,
-    holdTarget:null,
     lastTime:performance.now(),
     actionStart:0,
     actionUntil:0,
-    lastBonk:0,
-    nextRandomAction:0,
-    dropFrom:0,
-    dropBottom:0,
-    pointer:{active:false,x:0,y:0,lastMove:0,consumed:true}
+    patrolTargetX:0,
+    nextDive:0,
+    nextPose:0,
+    route:null,
+    path:null
   };
 
   function clamp(value,min,max){return Math.min(Math.max(value,min),max);}
   function easeOutCubic(t){return 1-Math.pow(1-t,3);}
   function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
-  function rect(){return stage.getBoundingClientRect();}
-  function bounds(){
-    const r = rect();
-    return {
-      minX:12,
-      maxX:Math.max(12,r.width-actorSize-12),
-      minY:54,
-      maxY:Math.max(80,r.height-actorSize-16),
-      width:r.width,
-      height:r.height
-    };
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function actorScale(){
+    const raw = getComputedStyle(actor).getPropertyValue('--minty-scale');
+    const scale = parseFloat(raw);
+    return Number.isFinite(scale) ? scale : 1;
   }
-  function actorTargetFor(point){
-    const b = bounds();
+  function route(){
+    const stageRect = stage.getBoundingClientRect();
+    const cardRect = profileCard.getBoundingClientRect();
+    const ctaRect = mainCta.getBoundingClientRect();
+    const scale = actorScale();
+    const visualW = actorSize * scale;
+    const visualH = actorSize * scale;
+    const stageWidth = stageRect.width;
+    const stageHeight = stageRect.height;
+    const trackMin = clamp(cardRect.left-stageRect.left+18,12,Math.max(12,stageWidth-visualW-12));
+    const trackMax = clamp(cardRect.right-stageRect.left-visualW-18,trackMin,Math.max(trackMin,stageWidth-visualW-12));
+    const trackY = clamp(cardRect.top-stageRect.top-visualH+24,20,Math.max(20,stageHeight-visualH-12));
+    const ctaX = clamp(ctaRect.left-stageRect.left+(ctaRect.width-visualW)/2,12,Math.max(12,stageWidth-visualW-12));
+    const ctaY = clamp(ctaRect.top-stageRect.top-visualH+9,20,Math.max(20,stageHeight-visualH-12));
     return {
-      x:clamp(point.x-actorSize*.52,b.minX,b.maxX),
-      y:clamp(point.y-actorSize*.72,b.minY,b.maxY)
+      stageWidth,
+      stageHeight,
+      trackMin,
+      trackMax,
+      trackY,
+      ctaX,
+      ctaY,
+      impact:{
+        x:clamp(ctaRect.left-stageRect.left+ctaRect.width/2,18,stageWidth-18),
+        y:clamp(ctaRect.top-stageRect.top+8,18,stageHeight-18)
+      }
     };
   }
   function setState(next){
@@ -1239,9 +1277,6 @@ if(ht){
     }
   }
   function render(){
-    const b = bounds();
-    minty.x=clamp(minty.x,b.minX,b.maxX);
-    minty.y=clamp(minty.y,b.minY,b.maxY);
     actor.style.setProperty('--actor-x',`${minty.x}px`);
     actor.style.setProperty('--actor-y',`${minty.y}px`);
     facing.style.setProperty('--face',minty.face);
@@ -1259,160 +1294,205 @@ if(ht){
     void impact.offsetWidth;
     impact.classList.add('show');
   }
-  function scheduleRandom(now){
-    minty.nextRandomAction=now+2600+Math.random()*3600;
+  function scheduleDive(now,first=false){
+    minty.nextDive=now+(first?3600+Math.random()*2600:9000+Math.random()*9000);
   }
-  function startAction(name,duration){
-    const now=performance.now();
-    setState(name);
-    minty.actionStart=now;
-    minty.actionUntil=now+duration;
-    minty.target=null;
+  function schedulePose(now){
+    minty.nextPose=now+3200+Math.random()*4200;
   }
-  function startTravelBonk(point,force=false){
-    const now=performance.now();
-    if(!force&&(now-minty.lastBonk<bonkCooldown||minty.state==='bonking')) return;
-    minty.holdTarget={x:point.x,y:point.y};
-    minty.target=actorTargetFor(point);
-    minty.pointer.consumed=true;
-    setState('walking');
-  }
-  function landBonk(now){
-    minty.lastBonk=now;
-    startAction('bonking',640);
-    showImpact(minty.holdTarget);
-    showBubble(lines[Math.floor(Math.random()*lines.length)]);
-    scheduleRandom(now+900);
-  }
-  function maybeStartRandomAction(now){
-    if(reduceMotion||minty.state!=='idle'||now<minty.nextRandomAction) return;
-    if(minty.pointer.active&&!minty.pointer.consumed) return;
-    const pick=Math.random();
-    if(pick<.23){
-      startAction('jumping',760);
-      showBubble('boing');
-    }else if(pick<.46){
-      const b=bounds();
-      const stageRect=rect();
-      const visibleBottom=window.innerHeight-stageRect.top-actorSize-18;
-      minty.dropFrom=minty.y;
-      minty.dropBottom=clamp(Math.min(b.maxY,visibleBottom),b.minY,b.maxY);
-      startAction('dropping',2350);
-      showBubble('whee');
-    }else if(pick<.66){
-      startAction('talking',1450);
-      showBubble(sillyLines[Math.floor(Math.random()*sillyLines.length)]);
-    }else if(pick<.83){
-      startAction('snacking',1900);
-      showBubble(snackLines[Math.floor(Math.random()*snackLines.length)]);
+  function choosePatrolTarget(){
+    const r = minty.route || route();
+    if(Math.abs(minty.x-r.trackMin)<Math.abs(minty.x-r.trackMax)){
+      minty.patrolTargetX=r.trackMax;
     }else{
-      startAction('drinking',2100);
-      showBubble(drinkLines[Math.floor(Math.random()*drinkLines.length)]);
+      minty.patrolTargetX=r.trackMin;
     }
-    scheduleRandom(now+1200);
   }
-  function finishAction(now){
-    setState('idle');
-    minty.actionStart=0;
-    minty.actionUntil=0;
-    scheduleRandom(now);
+  function startTopPose(now){
+    const pick = Math.random();
+    if(pick<.34){
+      setState('talking');
+      showBubble(topLines[Math.floor(Math.random()*topLines.length)]);
+      minty.actionUntil=now+1200;
+    }else if(pick<.67){
+      setState('snacking');
+      showBubble('snack break');
+      minty.actionUntil=now+1450;
+    }else{
+      setState('drinking');
+      showBubble('tiny juice');
+      minty.actionUntil=now+1500;
+    }
+    minty.mode='topPose';
+    minty.actionStart=now;
+  }
+  function startDive(now){
+    const r = route();
+    minty.route=r;
+    minty.mode='diving';
+    setState('diving');
+    minty.actionStart=now;
+    minty.actionUntil=now+2350+Math.random()*850;
+    minty.path={
+      startX:minty.x,
+      startY:minty.y,
+      endX:r.ctaX,
+      endY:r.ctaY,
+      amp:28+Math.random()*48,
+      phase:Math.random()*Math.PI*2
+    };
+    minty.face=r.ctaX<minty.x?-1:1;
+    showBubble(diveLines[Math.floor(Math.random()*diveLines.length)]);
+  }
+  function landOnButton(now){
+    const r = route();
+    minty.mode='landing';
+    setState('landing');
+    minty.actionStart=now;
+    minty.actionUntil=now+760;
+    minty.x=r.ctaX;
+    minty.y=r.ctaY;
+    showImpact(r.impact);
+    showBubble(landingLines[Math.floor(Math.random()*landingLines.length)]);
+    mainCta.classList.remove('minty-hit');
+    void mainCta.offsetWidth;
+    mainCta.classList.add('minty-hit');
+  }
+  function startReturn(now){
+    const r = route();
+    const targetX = Math.random()<.5 ? r.trackMin : r.trackMax;
+    minty.mode='returning';
+    setState('returning');
+    minty.actionStart=now;
+    minty.actionUntil=now+980+Math.random()*360;
+    minty.path={
+      startX:minty.x,
+      startY:minty.y,
+      endX:targetX,
+      endY:r.trackY,
+      amp:18+Math.random()*22,
+      phase:Math.random()*Math.PI*2
+    };
+    minty.face=targetX<minty.x?-1:1;
+  }
+  function startPatrol(now){
+    minty.mode='patrol';
+    minty.route=route();
+    setState('walking');
+    minty.y=minty.route.trackY;
+    choosePatrolTarget();
+    schedulePose(now);
+    scheduleDive(now);
+  }
+  function holdTopPosition(){
+    const r = minty.route || route();
+    minty.route=r;
+    minty.x=clamp(minty.x,r.trackMin,r.trackMax);
+    minty.y=r.trackY;
+  }
+  function updatePose(now){
+    holdTopPosition();
+    if(now>minty.actionUntil){
+      minty.mode='patrol';
+      setState('walking');
+      schedulePose(now);
+    }
+  }
+  function updatePatrol(now,dt){
+    const r = route();
+    minty.route=r;
+    if(minty.x<r.trackMin-2||minty.x>r.trackMax+2) minty.x=clamp(minty.x,r.trackMin,r.trackMax);
+    minty.y=lerp(minty.y,r.trackY,Math.min(1,dt*6));
+    minty.patrolTargetX=clamp(minty.patrolTargetX||r.trackMax,r.trackMin,r.trackMax);
+
+    const dx = minty.patrolTargetX-minty.x;
+    if(Math.abs(dx)<3){
+      minty.patrolTargetX = minty.patrolTargetX===r.trackMin ? r.trackMax : r.trackMin;
+      minty.face=minty.patrolTargetX<minty.x?-1:1;
+    }else{
+      minty.face=dx<0?-1:1;
+      minty.x+=Math.sign(dx)*Math.min(Math.abs(dx),patrolSpeed*dt);
+    }
+
+    if(now>minty.nextPose&&now+1800<minty.nextDive){
+      startTopPose(now);
+    }
+    if(now>minty.nextDive){
+      startDive(now);
+    }
+  }
+  function updateDive(now){
+    const p=clamp((now-minty.actionStart)/(minty.actionUntil-minty.actionStart),0,1);
+    const path=minty.path;
+    const drift=Math.sin(p*Math.PI*4.8+path.phase)*path.amp*(1-p*.18);
+    const tinyDrift=Math.sin(p*Math.PI*11+path.phase)*path.amp*.18*(1-p);
+    minty.x=lerp(path.startX,path.endX,easeInOut(p))+drift+tinyDrift;
+    minty.y=lerp(path.startY,path.endY,Math.pow(p,1.42))+Math.sin(p*Math.PI*5+path.phase)*10*(1-p);
+    if(p>=1) landOnButton(now);
+  }
+  function updateReturn(now){
+    const p=clamp((now-minty.actionStart)/(minty.actionUntil-minty.actionStart),0,1);
+    const path=minty.path;
+    const lift=Math.sin(p*Math.PI)*(72+path.amp);
+    minty.x=lerp(path.startX,path.endX,easeOutCubic(p))+Math.sin(p*Math.PI*2+path.phase)*path.amp*.35*(1-p);
+    minty.y=lerp(path.startY,path.endY,easeInOut(p))-lift;
+    if(p>=1){
+      minty.x=path.endX;
+      minty.y=path.endY;
+      startPatrol(now);
+    }
+  }
+  function updateLanding(now){
+    if(now>minty.actionUntil) startReturn(now);
   }
   function update(now){
     const dt=Math.min(40,now-minty.lastTime)/1000;
     minty.lastTime=now;
 
-    if(!coarsePointer&&!reduceMotion&&minty.pointer.active&&minty.state==='idle'&&!minty.pointer.consumed&&now-minty.pointer.lastMove>holdDelay&&now-minty.lastBonk>bonkCooldown){
-      startTravelBonk({x:minty.pointer.x,y:minty.pointer.y});
-    }
+    if(minty.mode==='patrol') updatePatrol(now,dt);
+    else if(minty.mode==='topPose') updatePose(now);
+    else if(minty.mode==='diving') updateDive(now);
+    else if(minty.mode==='landing') updateLanding(now);
+    else if(minty.mode==='returning') updateReturn(now);
 
-    if(minty.state==='walking'&&minty.target){
-      const dx=minty.target.x-minty.x;
-      const dy=minty.target.y-minty.y;
-      const distance=Math.hypot(dx,dy);
-      if(Math.abs(dx)>1) minty.face=dx<0?-1:1;
-      if(distance<9){
-        minty.x=minty.target.x;
-        minty.y=minty.target.y;
-        landBonk(now);
-      }else{
-        const step=Math.min(distance,speed*dt);
-        minty.x+=(dx/distance)*step;
-        minty.y+=(dy/distance)*step;
-      }
-    }
-
-    if(minty.state==='dropping'){
-      const p=clamp((now-minty.actionStart)/(minty.actionUntil-minty.actionStart),0,1);
-      if(p<.24){
-        minty.y=minty.dropFrom+(minty.dropBottom-minty.dropFrom)*easeOutCubic(p/.24);
-      }else if(p<.42){
-        minty.y=minty.dropBottom-Math.sin(((p-.24)/.18)*Math.PI)*5;
-      }else{
-        const climb=(p-.42)/.58;
-        minty.y=minty.dropBottom+(minty.dropFrom-minty.dropBottom)*easeInOut(climb);
-      }
-    }
-
-    if(['bonking','jumping','dropping','talking','snacking','drinking'].includes(minty.state)&&now>minty.actionUntil){
-      finishAction(now);
-    }
-
-    maybeStartRandomAction(now);
     render();
     requestAnimationFrame(update);
   }
   function placeInitial(){
-    const b=bounds();
-    const stageRect=rect();
-    const ctaRect=mainCta.getBoundingClientRect();
-    if(b.width<=560){
-      minty.x=clamp(ctaRect.right-stageRect.left-92,b.minX,b.maxX);
-      minty.y=clamp(ctaRect.bottom-stageRect.top+18,b.minY,b.maxY);
-    }else{
-      minty.x=clamp(ctaRect.right-stageRect.left+8,b.minX,b.maxX);
-      minty.y=clamp(ctaRect.top-stageRect.top-54,b.minY,b.maxY);
-    }
+    const r=route();
+    minty.route=r;
+    minty.x=(r.trackMin+r.trackMax)/2;
+    minty.y=r.trackY;
+    minty.patrolTargetX=r.trackMax;
+    minty.face=1;
     render();
-    scheduleRandom(performance.now()+1000);
-  }
-  function pointerPoint(event){
-    const r=rect();
-    return {x:event.clientX-r.left,y:event.clientY-r.top};
+    schedulePose(performance.now());
+    scheduleDive(performance.now(),true);
   }
 
-  stage.addEventListener('pointermove',(event)=>{
-    if(coarsePointer||reduceMotion) return;
-    const point=pointerPoint(event);
-    const moved=Math.hypot(point.x-minty.pointer.x,point.y-minty.pointer.y);
-    minty.pointer.active=true;
-    minty.pointer.x=point.x;
-    minty.pointer.y=point.y;
-    minty.pointer.lastMove=performance.now();
-    if(moved>8) minty.pointer.consumed=false;
-  },{passive:true});
-  stage.addEventListener('pointerleave',()=>{
-    minty.pointer.active=false;
-    minty.pointer.consumed=true;
-  });
-  mainCta.addEventListener('click',(event)=>{
+  mainCta.addEventListener('click',()=>{
     mainCta.classList.remove('minty-hit');
     void mainCta.offsetWidth;
     mainCta.classList.add('minty-hit');
-    if(reduceMotion){
-      showBubble('I got you');
-      return;
-    }
-    if(coarsePointer){
-      startAction('talking',1250);
-      showBubble('I got you');
-      return;
-    }
-    startTravelBonk(pointerPoint(event),true);
+    if(reduceMotion) showBubble('I got you');
   });
-  window.addEventListener('resize',placeInitial);
+  window.addEventListener('resize',()=>{
+    const r=route();
+    minty.route=r;
+    if(['patrol','topPose'].includes(minty.mode)){
+      minty.x=clamp(minty.x,r.trackMin,r.trackMax);
+      minty.y=r.trackY;
+      minty.patrolTargetX=clamp(minty.patrolTargetX,r.trackMin,r.trackMax);
+      render();
+    }
+  });
 
   placeInitial();
-  if(reduceMotion) return;
+  if(reduceMotion){
+    setState('idle');
+    showBubble('on watch');
+    return;
+  }
   requestAnimationFrame(update);
 })();
 
