@@ -1215,6 +1215,8 @@ if(ht){
   const patrolSpeed = 76;
   const diveLines = ['sky mode','whee','dropping in','tiny dive'];
   const landingLines = ['landed!','ship it','button drop','hehe'];
+  const buttonLines = ['button patrol','CTA guard','ready','need a site?'];
+  const bonkLines = ['bonk!','hehe','ship it','I got you'];
   const topLines = ['on watch','tiny patrol','I got you','checking pixels'];
 
   const minty = {
@@ -1227,8 +1229,12 @@ if(ht){
     actionStart:0,
     actionUntil:0,
     patrolTargetX:0,
+    ctaTargetX:0,
     nextDive:0,
     nextPose:0,
+    nextReturn:0,
+    pendingBonk:false,
+    hoverCooldown:0,
     route:null,
     path:null
   };
@@ -1254,6 +1260,8 @@ if(ht){
     const trackMin = clamp(cardRect.left-stageRect.left+18,12,Math.max(12,stageWidth-visualW-12));
     const trackMax = clamp(cardRect.right-stageRect.left-visualW-18,trackMin,Math.max(trackMin,stageWidth-visualW-12));
     const trackY = clamp(cardRect.top-stageRect.top-visualH+24,20,Math.max(20,stageHeight-visualH-12));
+    const ctaMin = clamp(ctaRect.left-stageRect.left+6,12,Math.max(12,stageWidth-visualW-12));
+    const ctaMax = clamp(ctaRect.right-stageRect.left-visualW-6,ctaMin,Math.max(ctaMin,stageWidth-visualW-12));
     const ctaX = clamp(ctaRect.left-stageRect.left+(ctaRect.width-visualW)/2,12,Math.max(12,stageWidth-visualW-12));
     const ctaY = clamp(ctaRect.top-stageRect.top-visualH+9,20,Math.max(20,stageHeight-visualH-12));
     return {
@@ -1262,6 +1270,8 @@ if(ht){
       trackMin,
       trackMax,
       trackY,
+      ctaMin,
+      ctaMax,
       ctaX,
       ctaY,
       impact:{
@@ -1308,6 +1318,17 @@ if(ht){
       minty.patrolTargetX=r.trackMin;
     }
   }
+  function chooseCtaTarget(){
+    const r = minty.route || route();
+    if(Math.abs(minty.x-r.ctaMin)<Math.abs(minty.x-r.ctaMax)){
+      minty.ctaTargetX=r.ctaMax;
+    }else{
+      minty.ctaTargetX=r.ctaMin;
+    }
+  }
+  function scheduleReturn(now){
+    minty.nextReturn=now+15000+Math.random()*10000;
+  }
   function startTopPose(now){
     const pick = Math.random();
     if(pick<.34){
@@ -1326,13 +1347,32 @@ if(ht){
     minty.mode='topPose';
     minty.actionStart=now;
   }
-  function startDive(now){
+  function startButtonPose(now){
+    const pick = Math.random();
+    if(pick<.42){
+      setState('talking');
+      showBubble(buttonLines[Math.floor(Math.random()*buttonLines.length)]);
+      minty.actionUntil=now+1150;
+    }else if(pick<.72){
+      setState('snacking');
+      showBubble('snack break');
+      minty.actionUntil=now+1350;
+    }else{
+      setState('drinking');
+      showBubble('tiny juice');
+      minty.actionUntil=now+1450;
+    }
+    minty.mode='buttonPose';
+    minty.actionStart=now;
+  }
+  function startDive(now,bonkOnLand=false){
     const r = route();
     minty.route=r;
     minty.mode='diving';
     setState('diving');
     minty.actionStart=now;
     minty.actionUntil=now+2350+Math.random()*850;
+    minty.pendingBonk=bonkOnLand;
     minty.path={
       startX:minty.x,
       startY:minty.y,
@@ -1358,6 +1398,41 @@ if(ht){
     void mainCta.offsetWidth;
     mainCta.classList.add('minty-hit');
   }
+  function startCtaPatrol(now){
+    const r = route();
+    minty.mode='ctaPatrol';
+    minty.route=r;
+    setState('walking');
+    minty.x=clamp(minty.x,r.ctaMin,r.ctaMax);
+    minty.y=r.ctaY;
+    chooseCtaTarget();
+    schedulePose(now);
+    scheduleReturn(now);
+  }
+  function startButtonBonk(now,fromLanding=false){
+    const r = route();
+    if(!fromLanding&&(minty.mode==='diving'||minty.mode==='landing')){
+      minty.pendingBonk=true;
+      return;
+    }
+    if(!fromLanding&&!['ctaPatrol','buttonPose','ctaBonk'].includes(minty.mode)){
+      startDive(now,true);
+      return;
+    }
+    minty.mode='ctaBonk';
+    minty.route=r;
+    setState('bonking');
+    minty.pendingBonk=false;
+    minty.actionStart=now;
+    minty.actionUntil=now+680;
+    minty.x=clamp(minty.x,r.ctaMin,r.ctaMax);
+    minty.y=r.ctaY;
+    showImpact(r.impact);
+    showBubble(bonkLines[Math.floor(Math.random()*bonkLines.length)]);
+    mainCta.classList.remove('minty-hit');
+    void mainCta.offsetWidth;
+    mainCta.classList.add('minty-hit');
+  }
   function startReturn(now){
     const r = route();
     const targetX = Math.random()<.5 ? r.trackMin : r.trackMax;
@@ -1378,6 +1453,7 @@ if(ht){
   function startPatrol(now){
     minty.mode='patrol';
     minty.route=route();
+    minty.pendingBonk=false;
     setState('walking');
     minty.y=minty.route.trackY;
     choosePatrolTarget();
@@ -1390,10 +1466,24 @@ if(ht){
     minty.x=clamp(minty.x,r.trackMin,r.trackMax);
     minty.y=r.trackY;
   }
+  function holdCtaPosition(){
+    const r = minty.route || route();
+    minty.route=r;
+    minty.x=clamp(minty.x,r.ctaMin,r.ctaMax);
+    minty.y=r.ctaY;
+  }
   function updatePose(now){
     holdTopPosition();
     if(now>minty.actionUntil){
       minty.mode='patrol';
+      setState('walking');
+      schedulePose(now);
+    }
+  }
+  function updateButtonPose(now){
+    holdCtaPosition();
+    if(now>minty.actionUntil){
+      minty.mode='ctaPatrol';
       setState('walking');
       schedulePose(now);
     }
@@ -1422,6 +1512,30 @@ if(ht){
       startDive(now);
     }
   }
+  function updateCtaPatrol(now,dt){
+    const r = route();
+    minty.route=r;
+    if(minty.state!=='walking') setState('walking');
+    if(minty.x<r.ctaMin-2||minty.x>r.ctaMax+2) minty.x=clamp(minty.x,r.ctaMin,r.ctaMax);
+    minty.y=lerp(minty.y,r.ctaY,Math.min(1,dt*7));
+    minty.ctaTargetX=clamp(minty.ctaTargetX||r.ctaMax,r.ctaMin,r.ctaMax);
+
+    const dx = minty.ctaTargetX-minty.x;
+    if(Math.abs(dx)<2.5){
+      minty.ctaTargetX = minty.ctaTargetX===r.ctaMin ? r.ctaMax : r.ctaMin;
+      minty.face=minty.ctaTargetX<minty.x?-1:1;
+    }else{
+      minty.face=dx<0?-1:1;
+      minty.x+=Math.sign(dx)*Math.min(Math.abs(dx),patrolSpeed*dt*.72);
+    }
+
+    if(now>minty.nextPose&&now+1300<minty.nextReturn){
+      startButtonPose(now);
+    }
+    if(now>minty.nextReturn){
+      startReturn(now);
+    }
+  }
   function updateDive(now){
     const p=clamp((now-minty.actionStart)/(minty.actionUntil-minty.actionStart),0,1);
     const path=minty.path;
@@ -1444,7 +1558,14 @@ if(ht){
     }
   }
   function updateLanding(now){
-    if(now>minty.actionUntil) startReturn(now);
+    if(now>minty.actionUntil){
+      if(minty.pendingBonk) startButtonBonk(now,true);
+      else startCtaPatrol(now);
+    }
+  }
+  function updateCtaBonk(now){
+    holdCtaPosition();
+    if(now>minty.actionUntil) startCtaPatrol(now);
   }
   function update(now){
     const dt=Math.min(40,now-minty.lastTime)/1000;
@@ -1452,8 +1573,11 @@ if(ht){
 
     if(minty.mode==='patrol') updatePatrol(now,dt);
     else if(minty.mode==='topPose') updatePose(now);
+    else if(minty.mode==='ctaPatrol') updateCtaPatrol(now,dt);
+    else if(minty.mode==='buttonPose') updateButtonPose(now);
     else if(minty.mode==='diving') updateDive(now);
     else if(minty.mode==='landing') updateLanding(now);
+    else if(minty.mode==='ctaBonk') updateCtaBonk(now);
     else if(minty.mode==='returning') updateReturn(now);
 
     render();
@@ -1478,6 +1602,21 @@ if(ht){
     mainCta.classList.add('minty-hit');
     if(reduceMotion) showBubble('I got you');
   });
+  function handleCtaHover(){
+    const now=performance.now();
+    if(now<minty.hoverCooldown) return;
+    minty.hoverCooldown=now+1200;
+    if(reduceMotion){
+      showBubble('bonk!');
+      return;
+    }
+    minty.pendingBonk=true;
+    startButtonBonk(now);
+  }
+  mainCta.addEventListener('pointerenter',handleCtaHover);
+  mainCta.addEventListener('mouseenter',handleCtaHover);
+  mainCta.addEventListener('mouseover',handleCtaHover);
+  mainCta.addEventListener('focus',handleCtaHover);
   window.addEventListener('resize',()=>{
     const r=route();
     minty.route=r;
@@ -1485,6 +1624,11 @@ if(ht){
       minty.x=clamp(minty.x,r.trackMin,r.trackMax);
       minty.y=r.trackY;
       minty.patrolTargetX=clamp(minty.patrolTargetX,r.trackMin,r.trackMax);
+      render();
+    }else if(['ctaPatrol','buttonPose','ctaBonk'].includes(minty.mode)){
+      minty.x=clamp(minty.x,r.ctaMin,r.ctaMax);
+      minty.y=r.ctaY;
+      minty.ctaTargetX=clamp(minty.ctaTargetX,r.ctaMin,r.ctaMax);
       render();
     }
   });
