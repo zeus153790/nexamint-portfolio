@@ -1401,6 +1401,7 @@ if(ht){
   function updatePatrol(now,dt){
     const r = route();
     minty.route=r;
+    if(minty.state!=='walking') setState('walking');
     if(minty.x<r.trackMin-2||minty.x>r.trackMax+2) minty.x=clamp(minty.x,r.trackMin,r.trackMax);
     minty.y=lerp(minty.y,r.trackY,Math.min(1,dt*6));
     minty.patrolTargetX=clamp(minty.patrolTargetX||r.trackMax,r.trackMin,r.trackMax);
@@ -1461,6 +1462,7 @@ if(ht){
   function placeInitial(){
     const r=route();
     minty.route=r;
+    setState('walking');
     minty.x=(r.trackMin+r.trackMax)/2;
     minty.y=r.trackY;
     minty.patrolTargetX=r.trackMax;
