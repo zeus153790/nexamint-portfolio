@@ -23,41 +23,64 @@
 
   <main id="main">
     <section class="page-hero">
-      <p class="eyebrow reveal">Real projects</p>
-      <h1 class="reveal">Live products built across SaaS, SME workflows, MVPs, and AI systems.</h1>
-      <p class="reveal">Each project is a working product with its own interface, workflow model, technical stack, and business use case.</p>
-      <div class="proof-row reveal"><span><strong>SaaS</strong> product systems</span><span><strong>SME</strong> workflow tools</span><span><strong>MVP</strong> launch builds</span></div>
+      <p class="eyebrow reveal" data-reveal="slide-right">Real projects</p>
+      <h1 class="reveal" data-reveal="clip">Live products built across SaaS, SME workflows, MVPs, and AI systems.</h1>
+      <p class="reveal" data-reveal="fade-up">Each project is a working product with its own interface, workflow model, technical stack, and business use case.</p>
+      <div class="proof-row reveal" data-reveal="scale" data-stagger-group><span><strong>SaaS</strong> product systems</span><span><strong>SME</strong> workflow tools</span><span><strong>MVP</strong> launch builds</span></div>
     </section>
 
     <section class="section light">
-      <div class="product-grid two">
-        <article class="product-card reveal">
-          <span>#001 SaaS platform</span>
-          <h3>NexaMint POS</h3>
-          <p>Vertical SaaS platform with QR ordering, kitchen workflows, reports, branch-ready structure, and production deployment discipline.</p>
-          <div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>PWA</span></div>
-          <a href="project-nexamint-pos.html">Open project</a>
+      <div class="product-bento" data-stagger-group>
+        <article class="bento-card bento-featured bento-dark reveal" data-reveal="scale" data-tilt>
+          <a class="bento-shot" href="https://app.nexamint.tech/demo-dashboard" target="_blank" rel="noopener">
+            <img src="assets/project-nexamint-pos.png" alt="NexaMint POS dashboard live product screenshot">
+          </a>
+          <div class="bento-copy">
+            <span>#001 Vertical SaaS</span>
+            <h3>NexaMint POS</h3>
+            <p>QR ordering, kitchen workflows, reports, branch-ready structure, and production deployment discipline.</p>
+            <div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>PWA</span></div>
+            <div class="project-actions"><a class="button small primary" href="project-nexamint-pos.html">Open project</a><a class="button small ghost" href="https://app.nexamint.tech/demo-dashboard" target="_blank" rel="noopener">Open system</a></div>
+          </div>
         </article>
-        <article class="product-card reveal">
-          <span>#002 Ordering system</span>
-          <h3>Cake4U</h3>
-          <p>Custom cake ordering website with builder steps, estimate ranges, order tracking, owner quote review, and payment proof upload.</p>
-          <div class="tags"><span>React</span><span>TypeScript</span><span>Hono</span><span>Neon</span></div>
-          <a href="project-cake4u.html">Open project</a>
+
+        <article class="bento-card bento-wide reveal" data-reveal="slide-left" data-tilt>
+          <a class="bento-shot" href="https://cake4u.nexamint.tech" target="_blank" rel="noopener">
+            <img src="assets/project-cake4u.png" alt="Cake4U custom cake ordering live product screenshot">
+          </a>
+          <div class="bento-copy">
+            <span>#002 SME MVP</span>
+            <h3>Cake4U</h3>
+            <p>Custom cake builder, estimate ranges, tracking, owner quote review, and payment proof upload.</p>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>Hono</span><span>Neon</span></div>
+            <div class="project-actions"><a class="button small primary" href="project-cake4u.html">Open project</a><a class="button small ghost" href="https://cake4u.nexamint.tech" target="_blank" rel="noopener">Open system</a></div>
+          </div>
         </article>
-        <article class="product-card reveal">
-          <span>#003 AI SaaS</span>
-          <h3>NexaWrite</h3>
-          <p>Myanmar-first AI writing studio with templates, brand voice, credit logic, admin controls, and manual payment workflows.</p>
-          <div class="tags"><span>Next.js</span><span>Supabase</span><span>Gemini</span><span>Vercel</span></div>
-          <a href="project-nexawrite.html">Open project</a>
+
+        <article class="bento-card bento-compact reveal" data-reveal="slide-right" data-tilt>
+          <a class="bento-shot" href="https://write.nexamint.tech" target="_blank" rel="noopener">
+            <img src="assets/project-nexawrite.png" alt="NexaWrite AI writing platform live product screenshot">
+          </a>
+          <div class="bento-copy">
+            <span>#003 AI platform</span>
+            <h3>NexaWrite</h3>
+            <p>Myanmar-first writing workspace with templates, credits, payment-aware access, and admin controls.</p>
+            <div class="tags"><span>Next.js</span><span>Supabase</span><span>Gemini</span><span>Vercel</span></div>
+            <div class="project-actions"><a class="button small primary" href="project-nexawrite.html">Open project</a><a class="button small ghost" href="https://write.nexamint.tech" target="_blank" rel="noopener">Open system</a></div>
+          </div>
         </article>
-        <article class="product-card reveal">
-          <span>#004 Consumer MVP</span>
-          <h3>AstroMint Tarot</h3>
-          <p>Burmese-first tarot reading experience with guided onboarding, spread modes, interactive cards, and a calm visual language.</p>
-          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Gemini</span></div>
-          <a href="project-astromint.html">Open project</a>
+
+        <article class="bento-card bento-compact bento-mint reveal" data-reveal="slide-left" data-tilt>
+          <a class="bento-shot" href="https://tarot.nexamint.tech" target="_blank" rel="noopener">
+            <img src="assets/project-astromint.png" alt="AstroMint Tarot Burmese interactive app live product screenshot">
+          </a>
+          <div class="bento-copy">
+            <span>#004 Consumer MVP</span>
+            <h3>AstroMint Tarot</h3>
+            <p>Burmese-first guided reading flow, visual identity, interactive cards, and AI-supported experience design.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Gemini</span></div>
+            <div class="project-actions"><a class="button small primary" href="project-astromint.html">Open project</a><a class="button small ghost" href="https://tarot.nexamint.tech" target="_blank" rel="noopener">Open system</a></div>
+          </div>
         </article>
       </div>
     </section>
