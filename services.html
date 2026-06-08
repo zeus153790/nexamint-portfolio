@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services - Ko Zeus / NexaMint Founder OS</title>
+<meta name="description" content="Founder-grade websites, ordering workflows, custom business systems, Android workflows, SaaS dashboards, and after-launch support by Ko Zeus."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="founder-os.css"/>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="sp"></div>
+<nav>
+  <a href="index.html" class="nl"><span class="nd"></span>Ko Zeus</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nc">Start Build -></a>
+  <button class="nav-ham" id="navHam" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="projects.html" onclick="closeMob()">Projects</a>
+  <a href="services.html" onclick="closeMob()">Services</a>
+  <a href="contact.html" onclick="closeMob()">Contact</a>
+  <a href="contact.html" onclick="closeMob()" class="mob-cta">Start Build -></a>
+</div>
+<main class="page-main">
+  <section class="hero page-hero" id="heroStage">
+    <div class="minty-playground" aria-hidden="true">
+      <div class="minty-impact" id="mintyImpact"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="minty-actor" id="mintyActor" data-state="idle">
+        <div class="minty-bubble" id="mintyBubble"></div>
+        <div class="minty-parachute"><span></span></div>
+        <div class="minty-body"><div class="minty-facing" id="mintyFacing"><div class="minty-sprite"></div></div></div>
+        <div class="minty-shadow"></div>
+      </div>
+    </div>
+    <div class="hero-left">
+      <div class="hbadge"><div class="hbring"><div class="hbd"></div></div>Services / Build Similar</div>
+      <h1 class="ht" id="heroTitle">Founder-grade Systems and Practical Business Workflows</h1>
+      <p class="hsub">Services are framed like product lanes: clear workflow, useful interface, backend logic, deployment, training, support, and improvements after real users touch the system.</p>
+      <div class="hctas"><a href="contact.html" class="bp" id="mintyMainCta">Start Build <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><a href="projects.html" class="bs">View Proof</a></div>
+      <div class="hero-tags"><span class="htag a">Web</span><span class="htag">Android</span><span class="htag g">SaaS</span><span class="htag t">POS</span><span class="htag p">Automation</span><span class="htag">Support</span></div>
+    </div>
+    <div class="hero-right"><div class="page-panel"><div class="page-panel-inner"><div class="os-terminal"><div class="os-terminal-top"><span></span><span></span><span></span><strong>service.queue</strong></div><div class="os-terminal-body"><div class="os-row"><span>Best first message</span><strong>Send the messy workflow</strong></div><div class="os-row"><span>Fastest quote</span><strong>Users + steps + launch target</strong></div><div class="os-row"><span>Build style</span><strong>Design, backend, launch, support</strong></div></div></div><div class="minty-mini"><div class="minty-mini-sprite" aria-hidden="true"></div><p><strong>Pick the workflow.</strong> The fastest quote starts with the process you want to fix.</p></div></div></div></div>
+  </section>
+
+  <section id="stack" aria-label="Technology stack">
+    <div class="stack-inner">
+      <div class="stack-label">Core stack / product surfaces</div>
+      <div class="stack-grid">
+        <div class="stk"><div class="stk-dot" style="background:#61dafb"></div>React.js</div>
+        <div class="stk"><div class="stk-dot" style="background:#ffffff"></div>Next.js</div>
+        <div class="stk"><div class="stk-dot" style="background:#3178c6"></div>TypeScript</div>
+        <div class="stk"><div class="stk-dot" style="background:#7f52ff"></div>Kotlin</div>
+        <div class="stk"><div class="stk-dot" style="background:#4ade80"></div>Jetpack Compose</div>
+        <div class="stk"><div class="stk-dot" style="background:#68a063"></div>Node.js</div>
+        <div class="stk"><div class="stk-dot" style="background:#f43f5e"></div>Hono</div>
+        <div class="stk"><div class="stk-dot" style="background:#336791"></div>PostgreSQL</div>
+        <div class="stk"><div class="stk-dot" style="background:#3ecf8e"></div>Supabase</div>
+        <div class="stk"><div class="stk-dot" style="background:#00e699"></div>Neon</div>
+        <div class="stk"><div class="stk-dot" style="background:#8ab4f8"></div>Gemini API</div>
+        <div class="stk"><div class="stk-dot" style="background:#22d3ee"></div>OpenStreetMap</div>
+        <div class="stk"><div class="stk-dot" style="background:#2aabee"></div>Telegram Bot</div>
+        <div class="stk"><div class="stk-dot" style="background:#ffffff"></div>Vercel</div>
+        <div class="stk"><div class="stk-dot" style="background:#46e3b7"></div>Render</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="si2">
+      <p class="stag rv">Build Menu</p>
+      <h2 class="sh rv">Web systems. Not just websites.</h2>
+      <p class="sd rv">Every lane is scoped around outcome, workflow, product surface, launch path, and after-launch support.</p>
+      <div class="sg">
+        <div class="sc rv"><div class="siw"></div><div class="stit">Founder-grade business website</div><div class="sdes">Premium business presence with clear positioning, responsive pages, contact flow, and conversion-ready structure.</div><div class="spr">50,000 - 300,000 MMK</div></div>
+        <div class="sc rv"><div class="siw"></div><div class="stit">Ordering workflow</div><div class="sdes">Catalog, custom builder, order capture, payment proof, tracking, owner review, and Telegram-ready operations.</div><div class="spr">300,000 - 800,000 MMK</div></div>
+        <div class="sc featured rv"><div class="siw"></div><div class="stit">Custom business system</div><div class="sdes">POS, booking, inventory, staff tools, reports, approvals, dashboards, admin panels, and workflow-specific logic.</div><div class="spr">800,000 - 1,000,000+ MMK</div></div>
+        <div class="sc rv"><div class="siw"></div><div class="stit">Android-first mobile workflow</div><div class="sdes">Phone tools for field teams, attendance, GPS proof, status updates, shop visits, reports, and manager visibility.</div><div class="spr">Scoped by workflow</div></div>
+        <div class="sc rv"><div class="siw"></div><div class="stit">SaaS / product dashboard</div><div class="sdes">Auth, roles, reports, admin surfaces, credits or subscriptions, APIs, database, hosting, and release structure.</div><div class="spr">Scoped by product</div></div>
+        <div class="sc rv"><div class="siw"></div><div class="stit">After-launch support</div><div class="sdes">Training, support flow, fixes, improvements, monitoring, and small product iterations after launch.</div><div class="spr">50,000 - 150,000 MMK / month</div></div>
+      </div>
+      <div class="service-intro-grid">
+        <article class="service-lane featured rv"><h3>Best for business owners</h3><p>Custom system work is strongest when you already have a repeated workflow: orders, staff, approvals, stock, attendance, branches, payments, or reporting.</p><div class="service-pills"><span>POS</span><span>Inventory</span><span>HR / attendance</span><span>Admin panels</span><span>Automation</span></div></article>
+        <article class="service-lane rv"><h3>What I own in the build</h3><p>Workflow design, interface design, frontend, backend, database, deployment, training/support flow, and practical product improvements.</p><div class="service-pills"><span>Product design</span><span>Full-stack build</span><span>Deployment</span><span>Support</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="si2">
+      <p class="stag rv">Build Flow</p>
+      <h2 class="sh rv">From workflow to launch path.</h2>
+      <p class="sd rv">Simple enough to start fast, serious enough to ship something usable.</p>
+      <div class="ptl"><div class="pst rv"><div class="psn">01</div><div class="pstt">Message</div><div class="psd">Send the business, workflow, users, and launch target.</div></div><div class="pst rv"><div class="psn">02</div><div class="pstt">Scope</div><div class="psd">Define features, pages, assets, stack, price, and timeline.</div></div><div class="pst rv"><div class="psn">03</div><div class="pstt">Build</div><div class="psd">Design, develop, integrate, test, and prepare launch.</div></div><div class="pst rv"><div class="psn">04</div><div class="pstt">Support</div><div class="psd">Train, fix, improve, and keep the system usable.</div></div></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span class="fl">NexaMint</span>
+  <span class="fc">&copy; 2026 Ko Zeus - Founder-built systems for businesses - nexamintpos@gmail.com</span>
+  <div class="fls">
+    <a href="projects.html">Projects</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://nexamint.tech" target="_blank" rel="noopener">nexamint.tech</a>
+  </div>
+</footer>
+<script src="founder-os.js"></script>
+</body>
+</html>
