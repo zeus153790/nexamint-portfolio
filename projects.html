@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects - Ko Zeus / NexaMint Founder OS</title>
+<meta name="description" content="Selected systems by Ko Zeus: MedTrack, NexaMint POS, Cake4U, NexaWrite, and AstroMint."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="founder-os.css"/>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="sp"></div>
+<nav>
+  <a href="index.html" class="nl"><span class="nd"></span>Ko Zeus</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nc">Start Build -></a>
+  <button class="nav-ham" id="navHam" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="projects.html" onclick="closeMob()">Projects</a>
+  <a href="services.html" onclick="closeMob()">Services</a>
+  <a href="contact.html" onclick="closeMob()">Contact</a>
+  <a href="contact.html" onclick="closeMob()" class="mob-cta">Start Build -></a>
+</div>
+<main class="page-main">
+  <section class="hero page-hero" id="heroStage">
+    <div class="minty-playground" aria-hidden="true">
+      <div class="minty-impact" id="mintyImpact"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="minty-actor" id="mintyActor" data-state="idle">
+        <div class="minty-bubble" id="mintyBubble"></div>
+        <div class="minty-parachute"><span></span></div>
+        <div class="minty-body"><div class="minty-facing" id="mintyFacing"><div class="minty-sprite"></div></div></div>
+        <div class="minty-shadow"></div>
+      </div>
+    </div>
+    <div class="hero-left">
+      <div class="hbadge"><div class="hbring"><div class="hbd"></div></div>Systems / Selected Systems</div>
+      <h1 class="ht" id="heroTitle">Selected Systems Built to Prove Real Workflows</h1>
+      <p class="hsub">A focused product registry for NexaMint Founder OS. Each system shows the workflow, product surface, feature proof, stack, and live link without turning the portfolio into a generic project archive.</p>
+      <div class="hctas"><a href="#systems" class="bp" id="mintyMainCta">View System Briefs <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><a href="contact.html" class="bs">Build Similar</a></div>
+      <div class="hero-tags"><span class="htag a">Systems</span><span class="htag">System Brief</span><span class="htag g">View System</span><span class="htag t">Build Similar</span><span class="htag p">Product Proof</span></div>
+    </div>
+    <div class="hero-right"><div class="page-panel"><div class="page-panel-inner"><div class="os-terminal"><div class="os-terminal-top"><span></span><span></span><span></span><strong>selected-systems.registry</strong></div><div class="os-terminal-body"><div class="os-row"><span>MedTrack</span><strong>Field operations SaaS</strong></div><div class="os-row"><span>NexaMint POS</span><strong>Business operating system</strong></div><div class="os-row"><span>Cake4U</span><strong>Commerce workflow</strong></div><div class="os-row"><span>NexaWrite</span><strong>AI writing SaaS</strong></div><div class="os-row"><span>AstroMint</span><strong>Interactive product</strong></div></div></div><div class="minty-mini"><div class="minty-mini-sprite" aria-hidden="true"></div><p><strong>Minty says: proof first.</strong> Live links, workflows, stacks, and owner logic stay easy to scan.</p></div></div></div></div>
+  </section>
+
+  <section id="stack" aria-label="Technology stack">
+    <div class="stack-inner">
+      <div class="stack-label">Core stack / product surfaces</div>
+      <div class="stack-grid">
+        <div class="stk"><div class="stk-dot" style="background:#61dafb"></div>React.js</div>
+        <div class="stk"><div class="stk-dot" style="background:#ffffff"></div>Next.js</div>
+        <div class="stk"><div class="stk-dot" style="background:#3178c6"></div>TypeScript</div>
+        <div class="stk"><div class="stk-dot" style="background:#7f52ff"></div>Kotlin</div>
+        <div class="stk"><div class="stk-dot" style="background:#4ade80"></div>Jetpack Compose</div>
+        <div class="stk"><div class="stk-dot" style="background:#68a063"></div>Node.js</div>
+        <div class="stk"><div class="stk-dot" style="background:#f43f5e"></div>Hono</div>
+        <div class="stk"><div class="stk-dot" style="background:#336791"></div>PostgreSQL</div>
+        <div class="stk"><div class="stk-dot" style="background:#3ecf8e"></div>Supabase</div>
+        <div class="stk"><div class="stk-dot" style="background:#00e699"></div>Neon</div>
+        <div class="stk"><div class="stk-dot" style="background:#8ab4f8"></div>Gemini API</div>
+        <div class="stk"><div class="stk-dot" style="background:#22d3ee"></div>OpenStreetMap</div>
+        <div class="stk"><div class="stk-dot" style="background:#2aabee"></div>Telegram Bot</div>
+        <div class="stk"><div class="stk-dot" style="background:#ffffff"></div>Vercel</div>
+        <div class="stk"><div class="stk-dot" style="background:#46e3b7"></div>Render</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <div class="si2">
+      <div class="work-head"><div><p class="stag rv">Systems</p><h2 class="sh rv">Selected Systems</h2><p class="sd rv">Five practical systems across field operations, POS, commerce, AI writing, and interactive digital product flows.</p></div><div class="work-proof rv"><div class="work-proof-item"><div class="work-proof-n">5</div><div class="work-proof-l">Live flagship systems</div></div><div class="work-proof-item"><div class="work-proof-n">45+</div><div class="work-proof-l">Product features</div></div><div class="work-proof-item"><div class="work-proof-n">OS</div><div class="work-proof-l">Owned workflows</div></div></div></div>
+      <div class="project-grid">
+<article class="project-showcase rvs">
+        <div class="project-showcase-inner">
+          <div class="project-copy">
+            <p class="project-eyebrow">#001 - Field Operations SaaS</p>
+            <div class="project-title-row"><h3 class="project-title">MedTrack</h3><span class="project-live">Live</span></div>
+            <p class="project-desc">Android-first workflow for medicine distribution teams with a web dashboard layer for trusted daily visibility. MedTrack connects rep clock-in and clock-out, selfie and GPS attendance, live states, route work, shop visits, order capture, reports, manager approvals, chat support, and a public APK update flow.</p>
+            <div class="project-metrics"><div class="metric"><strong>GPS</strong><span>Selfie attendance and live rep states</span></div><div class="metric"><strong>Route</strong><span>Shop visits, orders, follow-ups</span></div><div class="metric"><strong>Admin</strong><span>Approvals, reports, support flow</span></div></div>
+            <div class="system-feature-list"><span>Clock-in / clock-out</span><span>Selfie + GPS proof</span><span>Live / stale / GPS off states</span><span>Shop visit workflow</span><span>Order capture</span><span>Manager approvals</span></div>
+            <div class="project-tags"><span class="tp">Kotlin</span><span class="tp">Jetpack Compose</span><span class="tp">React</span><span class="tp">Node.js</span><span class="tp">Supabase PostgreSQL</span><span class="tp">OpenStreetMap</span><span class="tp">Telegram Bot</span><span class="tp">Vercel</span><span class="tp">Render</span></div>
+            <div class="project-actions">
+              <a href="https://hr.nexamint.tech" target="_blank" rel="noopener" class="ld"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> View System</a>
+              <a href="https://hr.nexamint.tech/download" target="_blank" rel="noopener" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Download Page</a>
+              <a href="contact.html" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Build Similar</a>
+            </div>
+          </div>
+          <div class="project-preview"><span class="float-pill">Live field ops</span>
+            <div class="browser-shot">
+              <div class="browser-top"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">https://hr.nexamint.tech</span></div>
+              <img src="assets/demo-screens/medtrack-map.jpg" alt="MedTrack live rep map with field markers" loading="lazy"/>
+              <div class="shot-caption"><strong>Field operations OS</strong><span>Android workflow - Maps - Manager proof</span></div>
+            </div></div>
+        </div>
+        <div class="proof-gallery" aria-label="Real MedTrack product screenshots">
+          <figure class="proof-shot wide"><img src="assets/demo-screens/medtrack-rep-home.jpg" alt="MedTrack manager dashboard with rep workflow summary" loading="lazy"/><figcaption>Rep workflow dashboard</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/medtrack-shops.jpg" alt="MedTrack shop list with customer profiles and order actions" loading="lazy"/><figcaption>Shop and customer workflow</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/medtrack-reports.jpg" alt="MedTrack reports dashboard with sales and rep activity" loading="lazy"/><figcaption>Sales and activity reports</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/medtrack-map.jpg" alt="MedTrack live map with distribution rep markers" loading="lazy"/><figcaption>Live rep map</figcaption></figure>
+          <figure class="proof-shot phone"><img src="assets/demo-screens/medtrack-mobile-field.jpg" alt="MedTrack Android field cockpit screen" loading="lazy"/><figcaption>Android field cockpit</figcaption></figure>
+          <figure class="proof-shot phone"><img src="assets/demo-screens/medtrack-mobile-map.jpg" alt="MedTrack Android live map screen" loading="lazy"/><figcaption>Android map flow</figcaption></figure>
+          <figure class="proof-shot phone"><img src="assets/demo-screens/medtrack-mobile-support.jpg" alt="MedTrack Android support and update screen" loading="lazy"/><figcaption>Support and update flow</figcaption></figure>
+        </div>
+      </article>
+<article class="project-showcase alt rvs">
+        <div class="project-showcase-inner">
+          <div class="project-copy">
+            <p class="project-eyebrow">#002 - Business Operations / POS</p>
+            <div class="project-title-row"><h3 class="project-title">NexaMint POS</h3><span class="project-live">Live</span></div>
+            <p class="project-desc">A service-business operating system that turns customer orders, staff flow, kitchen work, menu control, reports, and owner visibility into one branch-ready product surface.</p>
+            <div class="project-metrics"><div class="metric"><strong>Orders</strong><span>Customer and staff workflow</span></div><div class="metric"><strong>Admin</strong><span>Menu, order, and owner control</span></div><div class="metric"><strong>Reports</strong><span>Daily visibility and branch structure</span></div></div>
+            <div class="system-feature-list"><span>Customer order flow</span><span>Kitchen status workflow</span><span>Menu management</span><span>Order management</span><span>Reporting dashboard</span><span>Admin controls</span></div>
+            <div class="project-tags"><span class="tp">React</span><span class="tp">Node.js</span><span class="tp">PostgreSQL</span><span class="tp">PWA</span><span class="tp">Vercel</span></div>
+            <div class="project-actions">
+              <a href="https://app.nexamint.tech/demo-dashboard" target="_blank" rel="noopener" class="ld"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> View System</a>
+              <a href="https://app.nexamint.tech" target="_blank" rel="noopener" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Open App</a>
+              <a href="contact.html" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Build Similar</a>
+            </div>
+          </div>
+          <div class="project-preview"><span class="float-pill">Operations console</span>
+            <div class="browser-shot">
+              <div class="browser-top"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">https://app.nexamint.tech/demo-dashboard</span></div>
+              <img src="assets/demo-screens/pos-cashier.jpg" alt="NexaMint POS cashier menu and payment queue" loading="lazy"/>
+              <div class="shot-caption"><strong>NexaMint POS workflow</strong><span>Orders - Staff - Owner dashboard</span></div>
+            </div></div>
+        </div>
+        <div class="proof-gallery" aria-label="Real NexaMint POS product screenshots">
+          <figure class="proof-shot wide"><img src="assets/demo-screens/pos-cashier.jpg" alt="NexaMint POS cashier menu and payment queue" loading="lazy"/><figcaption>Cashier order flow</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/pos-tables.jpg" alt="NexaMint POS table map with payment and occupancy states" loading="lazy"/><figcaption>Table state view</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/pos-reports.jpg" alt="NexaMint POS reports with best selling items and cashier performance" loading="lazy"/><figcaption>Reports dashboard</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/pos-kitchen.jpg" alt="NexaMint POS kitchen display with cooking and ready order states" loading="lazy"/><figcaption>Kitchen display</figcaption></figure>
+        </div>
+      </article>
+<article class="project-showcase rvs">
+        <div class="project-showcase-inner">
+          <div class="project-copy">
+            <p class="project-eyebrow">#003 - Commerce Workflow</p>
+            <div class="project-title-row"><h3 class="project-title">Cake4U</h3><span class="project-live">Live</span></div>
+            <p class="project-desc">A digital storefront for custom cake orders with guided ordering, quote review, reference upload, order tracking, payment proof handling, and owner review workflow.</p>
+            <div class="project-metrics"><div class="metric"><strong>Builder</strong><span>Custom cake order steps</span></div><div class="metric"><strong>Quote</strong><span>Owner review and pricing</span></div><div class="metric"><strong>Track</strong><span>Status and payment proof</span></div></div>
+            <div class="system-feature-list"><span>Product browsing</span><span>Custom order builder</span><span>Quote review flow</span><span>Reference upload</span><span>Order tracking</span><span>Payment proof</span></div>
+            <div class="project-tags"><span class="tp">React</span><span class="tp">TypeScript</span><span class="tp">Hono</span><span class="tp">Neon</span><span class="tp">Vercel</span></div>
+            <div class="project-actions">
+              <a href="https://cake4u.nexamint.tech" target="_blank" rel="noopener" class="ld"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> View System</a>
+
+              <a href="contact.html" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Build Similar</a>
+            </div>
+          </div>
+          <div class="project-preview"><span class="float-pill">Live storefront</span>
+            <div class="browser-shot">
+              <div class="browser-top"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">https://cake4u.nexamint.tech</span></div>
+              <img src="assets/demo-screens/cake4u-home.jpg" alt="Cake4U storefront hero with custom cake ordering flow" loading="lazy"/>
+              <div class="shot-caption"><strong>Cake4U ordering system</strong><span>Builder - Tracking - Owner review</span></div>
+            </div></div>
+        </div>
+        <div class="proof-gallery compact" aria-label="Real Cake4U product screenshots">
+          <figure class="proof-shot wide"><img src="assets/demo-screens/cake4u-home.jpg" alt="Cake4U storefront hero with custom cake ordering flow" loading="lazy"/><figcaption>Storefront ordering entry</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/cake4u-products.jpg" alt="Cake4U product browsing grid with custom cake cards" loading="lazy"/><figcaption>Product browsing grid</figcaption></figure>
+        </div>
+      </article>
+<article class="project-showcase alt rvs">
+        <div class="project-showcase-inner">
+          <div class="project-copy">
+            <p class="project-eyebrow">#004 - AI Writing SaaS</p>
+            <div class="project-title-row"><h3 class="project-title">NexaWrite</h3><span class="project-live">Public Beta</span></div>
+            <p class="project-desc">An AI writing workspace that packages templates, generation flow, credits, admin control, access logic, local-language output support, and brand voice direction into a usable SaaS product.</p>
+            <div class="project-metrics"><div class="metric"><strong>AI</strong><span>Template-first generation</span></div><div class="metric"><strong>Credits</strong><span>Pricing and access logic</span></div><div class="metric"><strong>Admin</strong><span>Control and support surface</span></div></div>
+            <div class="system-feature-list"><span>Writing templates</span><span>AI generation workflow</span><span>Credit logic</span><span>Admin controls</span><span>Payment-aware access</span><span>Local-language output</span></div>
+            <div class="project-tags"><span class="tp">Next.js</span><span class="tp">TypeScript</span><span class="tp">Supabase</span><span class="tp">Gemini API</span><span class="tp">Vercel</span></div>
+            <div class="project-actions">
+              <a href="https://write.nexamint.tech" target="_blank" rel="noopener" class="ld"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> View System</a>
+
+              <a href="contact.html" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Build Similar</a>
+            </div>
+          </div>
+          <div class="project-preview"><span class="float-pill">AI content studio</span>
+            <div class="browser-shot">
+              <div class="browser-top"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">https://write.nexamint.tech</span></div>
+              <img src="assets/demo-screens/nexawrite-studio.jpg" alt="NexaWrite AI writing studio with prompt and output workspace" loading="lazy"/>
+              <div class="shot-caption"><strong>NexaWrite SaaS</strong><span>Templates - Credits - Admin</span></div>
+            </div></div>
+        </div>
+        <div class="proof-gallery compact" aria-label="Real NexaWrite product screenshots">
+          <figure class="proof-shot wide"><img src="assets/demo-screens/nexawrite-studio.jpg" alt="NexaWrite AI writing studio with prompt and output workspace" loading="lazy"/><figcaption>AI writing workspace</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/nexawrite-guides.jpg" alt="NexaWrite guide page for Burmese content workflows" loading="lazy"/><figcaption>Guides and support surface</figcaption></figure>
+        </div>
+      </article>
+<article class="project-showcase rvs">
+        <div class="project-showcase-inner">
+          <div class="project-copy">
+            <p class="project-eyebrow">#005 - Interactive Digital Product</p>
+            <div class="project-title-row"><h3 class="project-title">AstroMint</h3><span class="project-live">Live</span></div>
+            <p class="project-desc">A guided interactive product with visual identity, local-language content support, reading modes, and AI-assisted experience design for a polished niche digital flow.</p>
+            <div class="project-metrics"><div class="metric"><strong>Modes</strong><span>Guided reading interactions</span></div><div class="metric"><strong>Content</strong><span>Local-language support</span></div><div class="metric"><strong>Identity</strong><span>Visual product mood</span></div></div>
+            <div class="system-feature-list"><span>Guided onboarding</span><span>Multiple reading modes</span><span>Local-language content</span><span>Visual identity</span><span>AI-assisted output</span><span>Product flow</span></div>
+            <div class="project-tags"><span class="tp">HTML</span><span class="tp">CSS</span><span class="tp">JavaScript</span><span class="tp">Gemini API</span><span class="tp">Vercel</span></div>
+            <div class="project-actions">
+              <a href="https://tarot.nexamint.tech" target="_blank" rel="noopener" class="ld"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> View System</a>
+
+              <a href="contact.html" class="ls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Build Similar</a>
+            </div>
+          </div>
+          <div class="project-preview"><span class="float-pill">Interactive product</span>
+            <div class="browser-shot">
+              <div class="browser-top"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-url">https://tarot.nexamint.tech</span></div>
+              <img src="assets/demo-screens/astromint-spread.jpg" alt="AstroMint tarot spread setup with guided card selection" loading="lazy"/>
+              <div class="shot-caption"><strong>AstroMint experience</strong><span>Guided modes - Visual identity - AI support</span></div>
+            </div></div>
+        </div>
+        <div class="proof-gallery compact" aria-label="Real AstroMint product screenshots">
+          <figure class="proof-shot wide"><img src="assets/demo-screens/astromint-spread.jpg" alt="AstroMint tarot spread setup with guided card selection" loading="lazy"/><figcaption>Guided spread setup</figcaption></figure>
+          <figure class="proof-shot wide"><img src="assets/demo-screens/astromint-reading.jpg" alt="AstroMint tarot reading result with AI-assisted interpretation" loading="lazy"/><figcaption>Reading result flow</figcaption></figure>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span class="fl">NexaMint</span>
+  <span class="fc">&copy; 2026 Ko Zeus - Founder-built systems for businesses - nexamintpos@gmail.com</span>
+  <div class="fls">
+    <a href="projects.html">Projects</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://nexamint.tech" target="_blank" rel="noopener">nexamint.tech</a>
+  </div>
+</footer>
+<script src="founder-os.js"></script>
+</body>
+</html>
