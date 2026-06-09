@@ -458,8 +458,15 @@ h3.project-title{font-family:'Syne',sans-serif;font-size:clamp(1.75rem,3.2vw,2.3
 .cl{display:flex;flex-direction:column;gap:.5rem;}
 .clink{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:10px;background:var(--bg3);text-decoration:none;transition:all .25s;}
 .clink:hover{border-color:var(--amber-border2);background:var(--amber-dim);transform:translateX(5px)}
-.cli{width:32px;height:32px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--amber);flex-shrink:0;}
-.cli svg{width:14px;height:14px;}
+.cli{position:relative;width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--amber);flex-shrink:0;transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s,border-color .22s,background .22s;}
+.cli svg{width:18px;height:18px;display:block;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.cli.telegram{color:#2AABEE;border-color:rgba(42,171,238,.28);background:rgba(42,171,238,.1);}
+.cli.mail{color:var(--amber-lt);border-color:rgba(252,211,77,.28);background:rgba(245,158,11,.1);}
+.cli.phone{color:var(--green);border-color:rgba(16,185,129,.28);background:rgba(16,185,129,.1);}
+.clink:hover .cli{transform:scale(1.06) rotate(-3deg);box-shadow:0 10px 28px rgba(0,0,0,.28);}
+.clink:hover .cli.telegram{border-color:rgba(42,171,238,.5);box-shadow:0 10px 28px rgba(42,171,238,.16);}
+.clink:hover .cli.mail{border-color:rgba(252,211,77,.5);box-shadow:0 10px 28px rgba(245,158,11,.16);}
+.clink:hover .cli.phone{border-color:rgba(16,185,129,.5);box-shadow:0 10px 28px rgba(16,185,129,.16);}
 .cll{font-size:.68rem;color:var(--text3);margin-bottom:1px;}
 .clv{font-size:.84rem;color:var(--text);font-weight:500;}
 .ccard{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rl);padding:2.2rem;position:sticky;top:90px;}
