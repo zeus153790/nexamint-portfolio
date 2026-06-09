@@ -209,11 +209,12 @@ if(ht){
     const stageHeight = stageRect.height;
     const trackMin = clamp(cardRect.left-stageRect.left+18,12,Math.max(12,stageWidth-visualW-12));
     const trackMax = clamp(cardRect.right-stageRect.left-visualW-18,trackMin,Math.max(trackMin,stageWidth-visualW-12));
-    const trackY = clamp(cardRect.top-stageRect.top-visualH+24,20,Math.max(20,stageHeight-visualH-12));
+    const trackGap = profileCard.classList.contains('photo-card') ? 16 : 10;
+    const trackY = clamp(cardRect.top-stageRect.top-visualH-trackGap,20,Math.max(20,stageHeight-visualH-12));
     const ctaMin = clamp(ctaRect.left-stageRect.left+6,12,Math.max(12,stageWidth-visualW-12));
     const ctaMax = clamp(ctaRect.right-stageRect.left-visualW-6,ctaMin,Math.max(ctaMin,stageWidth-visualW-12));
     const ctaX = clamp(ctaRect.left-stageRect.left+(ctaRect.width-visualW)/2,12,Math.max(12,stageWidth-visualW-12));
-    const ctaY = clamp(ctaRect.top-stageRect.top-visualH+9,20,Math.max(20,stageHeight-visualH-12));
+    const ctaY = clamp(ctaRect.top-stageRect.top-visualH-8,20,Math.max(20,stageHeight-visualH-12));
     return {
       stageWidth,
       stageHeight,
