@@ -1082,7 +1082,7 @@
   .js-anim .bento.in .tile:nth-child(4){animation-delay:.27s}
   @keyframes tile-in{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
   /* About lead: words light up as you scroll through them (JS scrub) */
-  .about-grid .lead .w{transition:opacity .15s linear}
+  .about-grid .lead .w{color:#66635D;transition:color .18s linear}
   /* POS panels are scrubbed by scroll position; no CSS transition fighting it */
   .js-anim .mock{transition:none}
   @media print{
@@ -2920,7 +2920,7 @@
               var s = document.createElement('span');
               s.className = 'w';
               s.textContent = part;
-              s.style.opacity = '0.82';
+              s.style.color = '#66635D'; s.dataset.strong = node.nodeName==='STRONG' ? '1' : '';
               frag.appendChild(s);
               words.push(s);
             }
@@ -3007,7 +3007,13 @@
       var progress = clamp01((start - lr.top) / (start - end));
       var lit = progress * words.length;
       words.forEach(function (w, i) {
-        w.style.opacity = (0.82 + 0.18 * clamp01(lit - i)).toFixed(2);
+        /* Medium-dark grey -> near-black, so effect is visible yet readable at every step */
+        var t = clamp01(lit - i);
+        var from = [102,99,93];
+        var to = w.dataset.strong ? [17,17,16] : [25,25,22];
+        w.style.color = 'rgb(' + from.map(function (c, k) {
+          return Math.round(c + (to[k] - c) * t);
+        }).join(',') + ')';
       });
     }
   };
