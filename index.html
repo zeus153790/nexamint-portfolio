@@ -2580,6 +2580,7 @@
       <p>Everything below is live — open it and try the real product. This is the standard your build gets: working systems, not mockups.</p>
     </div>
 
+    <div class="case-stack">
     <article class="case reveal">
       <div class="case-body">
         <p class="case-tag"><i></i>Live · Restaurants &amp; cafés</p>
@@ -2652,6 +2653,7 @@
         </div>
       </div>
     </article>
+    </div><!-- /case-stack: sticky scope ends here, compare + 4 products flow normally -->
 
     <p class="more-label">Also live</p>
     
@@ -3626,10 +3628,16 @@
  .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(20,184,166,.16),transparent 65%)}
  .tile:hover::after{opacity:1}
 }
+/* Stacking scoped to .case-stack only: cards release before compare/products.
+   Opaque bg + z-index so covered card never bleeds text through. */
+.case-stack{position:relative}
 @media(min-width:900px){
- .case{position:sticky;top:96px}
- .case:nth-of-type(2){top:112px}
+ .case-stack .case{position:sticky;top:96px;background:#fff;z-index:1}
+ .case-stack .case:nth-child(2){top:112px;z-index:2}
+ .case-stack .case:hover{transform:none}
 }
+.more-label,.compare,.products{position:relative;z-index:3}
+.products{background:var(--bg,#F7F6F3)}
 .compare{margin:28px 0;padding:26px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:24px}
 .compare-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
 .compare-head h3{margin:0;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em}
@@ -3683,7 +3691,7 @@
    var cases=gsap.utils.toArray('.case');
    cases.forEach(function(card,i){
      if(i===cases.length-1)return;
-     gsap.to(card,{scale:.96,opacity:.72,transformOrigin:'center top',ease:'none',
+     gsap.to(card,{scale:.97,transformOrigin:'center top',ease:'none',
        scrollTrigger:{trigger:cases[i+1],start:'top bottom',end:'top top+=120',scrub:true}});
    });
  }
