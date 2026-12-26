@@ -2924,6 +2924,65 @@
         </div>
       </div>
     </article>
+
+    <style>
+    /* NexaPyaw case card (#3, 2026-12-26): new-card-scoped styles only.
+       Existing stacking code untouched — this only gives the third card
+       its own sticky offset/layer so it stacks above card #2 like #2
+       stacks above #1. */
+    @media(min-width:768px){.case-stack .case:nth-of-type(3){top:120px;z-index:3}}
+    .nexapyaw-head{display:flex;align-items:center;gap:12px}
+    .nexapyaw-head img{width:52px;height:52px;border-radius:13px;display:block}
+    .nexapyaw-head b{font-size:17px;letter-spacing:-.01em}
+    .nexapyaw-head small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:1px}
+    .nexapyaw-pill{margin:16px 0 14px;display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:999px;
+      border:1px solid rgba(23,23,19,.14);background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(244,243,239,.55));
+      box-shadow:inset 0 2px 2px rgba(255,255,255,1),inset 0 -2px 3px rgba(23,23,19,.10),0 10px 24px rgba(28,27,24,.12)}
+    .nexapyaw-wave{display:flex;align-items:center;gap:3px;height:22px;flex:none}
+    .nexapyaw-wave i{width:3.5px;border-radius:99px;background:var(--accent);display:block}
+    .nexapyaw-pill span{font-weight:600;font-size:13.5px;color:#2B2B27}
+    .nexapyaw-pill em{margin-left:auto;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint)}
+    .nexapyaw-text{background:#FBFBF8;border:1px solid #E4E6DC;border-radius:10px;padding:13px 15px;
+      font-size:14.5px;line-height:1.65;color:#22221F;margin-bottom:8px}
+    </style>
+    <article class="case reveal">
+      <div class="case-body">
+        <p class="case-tag"><i></i>Friends Beta · Mac dictation app</p>
+        <h3>NexaPyaw</h3>
+        <p class="desc">Hold a hotkey and speak Burmese and English mixed in one breath — NexaPyaw turns it into clean text and pastes it at your cursor, in any app.</p>
+        <ul class="features">
+          <li>Hold Cmd + Ctrl, speak, release</li>
+          <li>Burmese + English in one sentence</li>
+          <li>Double-tap for long-form dictation</li>
+          <li>Personal dictionary for tech terms</li>
+          <li>Pastes at the cursor in any app</li>
+          <li>Liquid-glass pill, guided by Minty</li>
+        </ul>
+        <a class="case-link" href="https://nexapyaw.vercel.app" target="_blank" rel="noopener" aria-label="Open NexaPyaw at nexapyaw.vercel.app">Open <span class="arr">↗</span></a>
+      </div>
+      <div class="case-visual" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span>nexapyaw.vercel.app</span></div>
+          <div class="mock-body">
+            <div class="mock-title">
+              <div class="nexapyaw-head">
+                <img src="data:image/webp;base64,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" alt="" width="52" height="52" loading="lazy" draggable="false">
+                <div><b>NexaPyaw</b><small>Speak. It types.</small></div>
+              </div>
+              <span>v0.1.0 Beta</span>
+            </div>
+            <div class="nexapyaw-pill">
+              <div class="nexapyaw-wave"><i style="height:8px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:14px"></i></div>
+              <span>Listening… Burmese + English</span><em>⌘⌃</em>
+            </div>
+            <p class="nexapyaw-text">ဒီနေ့ meeting ကို ၁၀ နာရီသို့ ရွှေ့လိုက်ပါ — please update the dashboard too.</p>
+            <div class="row"><span>Hotkey</span><b>Hold Cmd + Ctrl</b></div>
+            <div class="row"><span>Long-form</span><b>Double-tap, hands-free</b></div>
+            <div class="row"><span>Output</span><b>Pasted at your cursor</b></div>
+          </div>
+        </div>
+      </div>
+    </article>
     </div><!-- /case-stack: sticky scope ends here, compare + 4 products flow normally -->
 
     <p class="more-label">Also live</p>
