@@ -2656,7 +2656,7 @@
       </div>
       <p>One service or the whole system, scoped around your workflow first. Screens and stack come after we agree how the work should flow.</p>
     </div>
-    <div class="hang-wrap reveal" aria-label="Services. Tap a hanging card to flip it">
+    <div class="hang-wrap reveal" aria-label="Services. Drag a hanging card, or tap to flip it">
 <div class="hang-grid">
 <div class="hang-item"><div class="hang-swing">
         <span class="hang-string" aria-hidden="true"></span>
@@ -2809,7 +2809,7 @@
         </article>
       </div></div>
 </div>
-<p class="hang-hint">Click / tap a card to flip</p>
+<p class="hang-hint">Drag a card, tap to flip</p>
 </div>
   </section>
 
@@ -2883,6 +2883,45 @@
       </div>
       <p>Everything below is live. Open it and try the real product. This is the standard your build gets: working systems, not mockups.</p>
     </div>
+
+    <div class="work-acc reveal" id="workAccordion" aria-label="Selected work preview. Expand a product to see more.">
+      <article class="work-acc-panel is-open" tabindex="0" role="button" aria-expanded="true" aria-label="NexaMint Restaurant POS. Expand preview" data-clone-img="#restaurantSlider .pos-slide img">
+        <div class="work-acc-visual work-acc-shot" aria-hidden="true"></div>
+        <div class="work-acc-caption">
+          <h3>NexaMint Restaurant POS</h3>
+          <div class="work-acc-detail">
+            <p>Table ordering, kitchen tickets and cashier checkout in one live flow.</p>
+            <a class="work-acc-open" href="https://app.nexamint.tech" target="_blank" rel="noopener" aria-label="Open NexaMint Restaurant POS">Open <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-acc-panel" tabindex="0" role="button" aria-expanded="false" aria-label="NexaMint General POS. Expand preview">
+        <div class="work-acc-visual work-acc-general" aria-hidden="true">
+          <div class="work-acc-barcode"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="work-acc-motif-label">Barcode checkout &middot; Stock &middot; Credit</span>
+        </div>
+        <div class="work-acc-caption">
+          <h3>NexaMint General POS</h3>
+          <div class="work-acc-detail">
+            <p>Barcode checkout with stock, expiry and customer credit, online or off.</p>
+            <a class="work-acc-open" href="https://pos.threepoints.tech" target="_blank" rel="noopener" aria-label="Open NexaMint General POS">Open <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="work-acc-panel" tabindex="0" role="button" aria-expanded="false" aria-label="NexaPyaw. Expand preview" data-clone-img=".nexapyaw-head img">
+        <div class="work-acc-visual work-acc-pyaw" aria-hidden="true">
+          <span class="work-acc-motif-label">Burmese + English dictation</span>
+        </div>
+        <div class="work-acc-caption">
+          <h3>NexaPyaw</h3>
+          <div class="work-acc-detail">
+            <p>Hold a hotkey, speak Burmese and English mixed, paste clean text anywhere.</p>
+            <a class="work-acc-open" href="https://nexapyaw.vercel.app" target="_blank" rel="noopener" aria-label="Open NexaPyaw">Open <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="work-acc-hint">Tap a product to expand. Full details below.</p>
 
     <div class="case-stack">
     <article class="case reveal">
@@ -4274,7 +4313,9 @@
     var st={item:item,swing:swing,card:card,i:i,
       angle:[-2.6,1.8,-1.4,2.2,-2.0,1.5][i%6],vel:0,
       len:[0.92,1.18,1.02,1.10,0.96,1.14][i%6],   /* pendulum length factor */
-      phase:i*1.37,sway:0,visible:false,hover:false};
+      phase:i*1.37,sway:0,visible:false,hover:false,
+      string:item.querySelector('.hang-string'),clip:item.querySelector('.hang-clip'),
+      dragX:0,dragVel:0,dragTarget:0,stringX:0,clipX:0,dragging:false,suppressClick:0};
     items.push(st);
     function flip(){
       card.classList.toggle('flipped');
@@ -4287,8 +4328,45 @@
     }
     card.addEventListener('click',function(e){
       if(e.target.closest('.hang-start'))return;
+      if(Date.now()<st.suppressClick)return;   /* drag ended, not a tap */
       flip();
     });
+    /* Follow-through line lag: horizontal drag pulls the card, the
+       string and clip trail behind with a spring settle on release.
+       touch-action:pan-y (CSS) keeps vertical page scroll native. */
+    if(!reduced){
+      var dragId=null,startX=0,startY=0,dx=0;
+      card.addEventListener('pointerdown',function(e){
+        if(e.target.closest('.hang-start'))return;
+        if(e.pointerType==='mouse'&&e.button!==0)return;
+        dragId=e.pointerId;startX=e.clientX;startY=e.clientY;dx=0;st.dragging=false;
+      });
+      card.addEventListener('pointermove',function(e){
+        if(e.pointerId!==dragId)return;
+        dx=e.clientX-startX;
+        var dy=e.clientY-startY;
+        if(!st.dragging){
+          if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy))return;  /* tap or scroll */
+          st.dragging=true;
+          try{card.setPointerCapture(dragId);}catch(err){}
+          card.classList.add('dragging');
+        }
+        var cap=window.innerWidth<=640?30:48;
+        st.dragTarget=Math.max(-cap,Math.min(cap,dx*0.55));
+      });
+      function endDrag(e){
+        if(e.pointerId!==dragId)return;
+        dragId=null;
+        if(st.dragging){
+          st.dragging=false;
+          st.suppressClick=Date.now()+350;
+          card.classList.remove('dragging');
+        }
+        st.dragTarget=0;   /* spring settles back in the tick loop */
+      }
+      card.addEventListener('pointerup',endDrag);
+      card.addEventListener('pointercancel',endDrag);
+    }
     card.addEventListener('keydown',function(e){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}
     });
@@ -4352,8 +4430,16 @@
       if(st.angle>max){st.angle=max;st.vel*=-0.55;}
       if(st.angle<-max){st.angle=-max;st.vel*=-0.55;}
       st.sway+= ((st.vel*0.85+Math.sin(t*0.7+st.phase)*1.1*amp)-st.sway)*Math.min(1,dt*5);
-      st.swing.style.transform='rotate('+st.angle.toFixed(3)+'deg)';
-      st.card.style.transform='rotateY('+Math.max(-7,Math.min(7,st.sway)).toFixed(3)+'deg) translateY('+(Math.abs(st.angle)*0.55).toFixed(2)+'px)';
+      /* drag spring: card follows the finger, string/clip lag behind */
+      st.dragVel+=((st.dragTarget-st.dragX)*110-st.dragVel*13)*dt;
+      st.dragX+=st.dragVel*dt;
+      if(!st.dragging&&Math.abs(st.dragX)<0.05&&Math.abs(st.dragVel)<0.05){st.dragX=0;st.dragVel=0;}
+      st.clipX+=(st.dragX-st.clipX)*Math.min(1,dt*10);
+      st.stringX+=(st.dragX-st.stringX)*Math.min(1,dt*5.5);
+      st.swing.style.transform='rotate('+(st.angle+st.dragX*0.03).toFixed(3)+'deg)';
+      st.card.style.transform='translateX('+st.dragX.toFixed(2)+'px) rotate('+(st.dragX*0.045).toFixed(3)+'deg) rotateY('+Math.max(-7,Math.min(7,st.sway)).toFixed(3)+'deg) translateY('+(Math.abs(st.angle)*0.55).toFixed(2)+'px)';
+      if(st.string)st.string.style.transform='rotate('+Math.max(-7,Math.min(7,st.stringX*0.14)).toFixed(3)+'deg)';
+      if(st.clip)st.clip.style.transform='translateX('+st.clipX.toFixed(2)+'px) rotate('+Math.max(-6,Math.min(6,st.clipX*0.10)).toFixed(3)+'deg)';
     });
     requestAnimationFrame(tick);
   }
@@ -4436,5 +4522,123 @@
 .solution{padding:34px 0}
 .sec-head{margin-bottom:44px}
 </style>
+
+<style>
+/* UI effects preview (2027-01-01): image accordion for Selected Work
+   + follow-through line lag on hanging cards. Solid surfaces only,
+   glass stays on the nav. */
+.hang-card{touch-action:pan-y;cursor:grab}
+.hang-card.dragging{cursor:grabbing}
+.hang-string{transform-origin:50% 0}
+.hang-clip{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .hang-card{cursor:pointer}
+  .hang-string,.hang-clip{transform:none!important}
+}
+.work-acc{display:flex;gap:12px;height:380px;margin-bottom:14px}
+.work-acc-panel{position:relative;flex:1 1 0;min-width:0;border-radius:20px;overflow:hidden;
+  background:#FFFFFF;border:1px solid var(--line);cursor:pointer;outline:none;
+  transition:flex-grow .45s cubic-bezier(.22,1,.36,1);
+  -webkit-tap-highlight-color:transparent}
+.work-acc-panel.is-open{flex-grow:3.2;cursor:default}
+.work-acc-panel:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.work-acc-visual{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;padding:24px 24px 176px}
+.work-acc-visual img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:top center}
+.work-acc-shot{background:#EEF1EA}
+.work-acc-general{background:#173F30}
+.work-acc-pyaw{background:#0D4440}
+.work-acc-pyaw img{position:static;width:128px;height:128px;border-radius:28px;
+  object-fit:contain;flex:none}
+.work-acc-barcode{display:flex;align-items:stretch;gap:5px;height:96px}
+.work-acc-barcode i{display:block;background:#F4F1E6;border-radius:2px}
+.work-acc-barcode i:nth-child(1){width:4px}.work-acc-barcode i:nth-child(2){width:10px}
+.work-acc-barcode i:nth-child(3){width:3px}.work-acc-barcode i:nth-child(4){width:7px}
+.work-acc-barcode i:nth-child(5){width:14px}.work-acc-barcode i:nth-child(6){width:3px}
+.work-acc-barcode i:nth-child(7){width:8px}.work-acc-barcode i:nth-child(8){width:4px}
+.work-acc-barcode i:nth-child(9){width:12px}.work-acc-barcode i:nth-child(10){width:3px}
+.work-acc-barcode i:nth-child(11){width:7px}.work-acc-barcode i:nth-child(12){width:5px}
+.work-acc-motif-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:#DCE8DF;text-align:center;
+  opacity:0;transition:opacity .3s ease .12s}
+.work-acc-panel.is-open .work-acc-motif-label{opacity:1}
+.work-acc-caption{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;
+  border-top:1px solid var(--line);padding:16px 20px 18px}
+.work-acc-caption h3{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.work-acc-detail{opacity:0;visibility:hidden;transform:translateY(6px);
+  max-height:0;overflow:hidden;
+  transition:opacity .3s ease .1s,transform .3s ease .1s,max-height .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
+.work-acc-panel.is-open .work-acc-detail{opacity:1;visibility:visible;transform:none;max-height:170px;
+  transition:opacity .3s ease .15s,transform .3s ease .15s,max-height .45s cubic-bezier(.22,1,.36,1)}
+.work-acc-detail p{color:var(--muted);font-size:15px;line-height:1.5;margin-top:6px;max-width:34em}
+.work-acc-open{display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+  min-height:44px;padding:10px 22px;border-radius:999px;background:var(--accent);
+  color:#FFFFFF;font-weight:700;font-size:15px}
+.work-acc-open:hover{background:#0A4D35}
+.work-acc-open:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.work-acc-hint{margin:0 0 28px;font-size:12.5px;color:var(--faint)}
+@media(max-width:640px){
+  .work-acc{flex-direction:column;height:540px;gap:10px}
+  .work-acc-panel{flex:0.72 1 0}
+  .work-acc-panel.is-open{flex-grow:2.6}
+  .work-acc-visual{padding:16px 16px 164px;gap:12px}
+  .work-acc-pyaw img{width:92px;height:92px;border-radius:22px}
+  .work-acc-barcode{height:64px}
+  .work-acc-caption{padding:13px 16px 15px}
+  .work-acc-caption h3{font-size:17px}
+  .work-acc-detail p{font-size:14px}
+  .work-acc-hint{margin-bottom:24px}
+  .work-acc-panel:not(.is-open) .work-acc-barcode,
+  .work-acc-panel:not(.is-open) .work-acc-pyaw img{opacity:0}
+  .work-acc-barcode,.work-acc-pyaw img{transition:opacity .3s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .work-acc-panel,.work-acc-detail,.work-acc-motif-label{transition:none}
+}
+</style>
+<script>
+(function(){
+  var acc=document.getElementById('workAccordion'); if(!acc)return;
+  var panels=Array.prototype.slice.call(acc.querySelectorAll('.work-acc-panel'));
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)');
+  /* Reuse real images already embedded in the page: clone the src at
+     runtime, no duplicated base64 assets, no fake dashboard images.
+     Restaurant POS clones its real Table Map screenshot, NexaPyaw
+     clones its real app logo. General POS has no screenshot embedded,
+     so its panel is an honest solid barcode motif instead. */
+  panels.forEach(function(panel){
+    var sel=panel.getAttribute('data-clone-img'); if(!sel)return;
+    var src=document.querySelector(sel); if(!src||!src.src)return;
+    var img=document.createElement('img');
+    img.src=src.src; img.alt=''; img.loading='lazy'; img.decoding='async';
+    img.draggable=false;
+    panel.querySelector('.work-acc-visual').prepend(img);
+  });
+  function expand(panel){
+    panels.forEach(function(p){
+      var open=p===panel;
+      p.classList.toggle('is-open',open);
+      p.setAttribute('aria-expanded',open?'true':'false');
+      var link=p.querySelector('.work-acc-open');
+      if(link)link.tabIndex=open?0:-1;
+    });
+  }
+  panels.forEach(function(panel){
+    panel.addEventListener('click',function(e){
+      if(e.target.closest('.work-acc-open'))return;
+      expand(panel);
+    });
+    panel.addEventListener('keydown',function(e){
+      if(e.target.closest('.work-acc-open'))return;
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();expand(panel);}
+    });
+    panel.addEventListener('pointerenter',function(e){
+      if(fine.matches&&e.pointerType==='mouse')expand(panel);
+    });
+  });
+  expand(panels[0]);
+})();
+</script>
 </body>
 </html>
